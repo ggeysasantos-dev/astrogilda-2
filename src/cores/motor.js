@@ -265,46 +265,36 @@ function finalidadePrincipal(cor, fins) {
 
 function listaNatural(i) { return i.length > 1 ? `${i.slice(0, -1).join(', ')} e ${i[i.length - 1]}` : i[0]; }
 
-/** Explicação em frases naturais, agrupada por fonte (tarô, numerologia, calendário chinês). Só usa o que pesou. */
-function porque(cor, motivos) {
-  const grupo = (dims) => motivos.filter((m) => dims.includes(m.dimensao));
+/** Explicação curta e prática: uma frase com os motivos que mais pesaram. */
+function porque(cor, motivos, jaUsadas = new Set()) {
+  const tarots = motivos.filter((m) => m.dimensao === 'C' && /\(/.test(m.fonte) && / — /.test(m.fonte));
+  const tarot = tarots.find((m) => !jaUsadas.has(m.fonte.split(' (')[0])) || tarots[0];
+  if (tarot) jaUsadas.add(tarot.fonte.split(' (')[0]);
+  const nums = motivos.filter((m) => ['A', 'B'].includes(m.dimensao) && /\d/.test(m.fonte));
+  const num = nums.find((m) => !jaUsadas.has(m.fonte)) || nums[0];
+  if (num) jaUsadas.add(num.fonte);
+  const china = motivos.find((m) => m.dimensao === 'D');
   const partes = [];
-  const porCarta = new Map();
-  grupo(['C']).forEach((m) => {
-    const [quem, oque] = m.fonte.split(' — ');
-    if (!porCarta.has(quem)) porCarta.set(quem, new Set());
-    if (oque) porCarta.get(quem).add(oque);
-  });
-  const tarot = [...porCarta.entries()].slice(0, 2);
-  if (tarot.length) {
-    const frases = tarot.map(([quem, oques]) => {
-      const o = [...oques][0];
-      if (!o) return quem;
-      return /^soltar|diante de|inversão/.test(o) ? `${quem}, que pede ${o.replace(/^inversão como /, 'atenção à inversão como ')}` : `${quem}, ligada a ${o}`;
-    });
-    partes.push(`No tarô, ela responde a ${listaNatural(frases)}`);
+  if (tarot) {
+    const [quem, oque] = tarot.fonte.split(' — ');
+    const pos = (quem.match(/\(([^)]+)\)/) || [])[1];
+    const carta = quem.replace(/\s*\([^)]*\)/, '');
+    partes.push(`a carta ${carta}${pos ? `, na posição de ${pos},` : ''} ${oque ? `fala de ${oque.replace(/^soltar /, 'soltar ').replace(/ diante de .*$/, '')}` : 'pede essa energia'}`);
   }
-  const nums = grupo(['A', 'B']).slice(0, 3).map((m) => m.fonte.split(' — ')[0]);
-  if (nums.length) {
-    const n = Number((nums[0].match(/(\d+)/) || [])[1]);
-    const just = K.NUMEROS_CORES[n] && K.NUMEROS_CORES[n].elementos[cor.elemento] ? ` — ${K.NUMEROS_CORES[n].justificativa}` : '';
-    partes.push(`Na numerologia, conversa com o seu ${listaNatural([...new Set(nums)])}${just}`);
-  }
-  const ch = grupo(['D'])[0];
-  if (ch) partes.push(`No calendário chinês, ${ch.fonte.charAt(0).toLowerCase()}${ch.fonte.slice(1)}`);
-  return partes.map((p) => S.contrair(`${p.replace(/\.$/, '')}.`
-    .replace(/\ba Os /g, 'aos ').replace(/\ba As /g, 'às ').replace(/\ba O /g, 'ao ').replace(/\ba A /g, 'à ')
-    .replace(/\be A ([A-Z])/g, 'e a $1').replace(/\be O ([A-Z])/g, 'e o $1')));
+  if (num) partes.push(`o seu ${num.fonte.split(' — ')[0].replace(/, que se encerra$/, ' que termina')} combina com ela`);
+  if (china && (!tarot || china.peso > tarot.peso * 0.8)) partes.push(/regido/.test(china.fonte) ? `o ano chinês reforça essa energia` : 'o calendário chinês também aponta para ela');
+  return partes.length ? `${cor.nome} é sua porque ${listaNatural(partes)}.` : `${cor.nome} reúne vários sinais da sua consulta.`;
 }
 
-function explicarCor(cor, motivos, fin, papel, ctx) {
+function explicarCor(cor, motivos, fin, papel, ctx, jaUsadas) {
   const el = E.ELEMENTOS[cor.elemento];
-  const usos = USOS[fin] || USOS.equilibrio;
-  const como = (ESCURAS.has(cor.id) ? [...usos.slice(0, 3), 'combinada com uma cor clara, se preferir um visual mais leve'] : usos).map((u, i) => (i === 0 ? u.charAt(0).toUpperCase() + u.slice(1) : u));
+  const usos = (USOS[fin] || USOS.equilibrio).slice(0, 3);
+  const como = (ESCURAS.has(cor.id) ? [...usos.slice(0, 2), 'em detalhes, combinada com uma cor clara'] : usos).map((u, i) => (i === 0 ? u.charAt(0).toUpperCase() + u.slice(1) : u));
   return {
-    porque: `${porque(cor, motivos).join(' ')} No ciclo dos cinco elementos, ${cor.nome.toLowerCase()} pertence ${art(cor.elemento) === 'o Fogo' || art(cor.elemento) === 'o Metal' ? 'ao' : 'à'} ${NOME_EL[cor.elemento]}, ligado a ${listaNatural(el.simbolos.slice(0, 3))}.`.replace('à Madeira, ligado', 'à Madeira, ligada').replace('à Terra, ligado', 'à Terra, ligada').replace('à Água, ligado', 'à Água, ligada'),
-    representa: `Para você, ${cor.nome.toLowerCase()} representa ${K.FINALIDADES[fin]}: ${ctx.representa[fin] || `um lembrete de ${listaNatural(el.simbolos.slice(0, 2))}`}.`,
-    quando: `Use ${QUANDO[fin] || 'nos momentos em que quiser se lembrar da sua intenção para o ano'}.`,
+    porque: S.contrair(`${porque(cor, motivos, jaUsadas)} É uma cor ${art(cor.elemento) === 'o Fogo' || art(cor.elemento) === 'o Metal' ? 'do' : 'da'} ${NOME_EL[cor.elemento]}: ${el.simbolos[0]} e ${el.simbolos[1]}.`)
+      .replace(/\ba carta (O|A|Os|As) /, (m, a) => `a carta ${a} `),
+    representa: `Para você, ela traz ${K.FINALIDADES[fin]}: ${ctx.representa[fin] || listaNatural(el.simbolos.slice(0, 2))}.`,
+    quando: `Use ${QUANDO[fin] || 'quando quiser se lembrar da sua intenção para o ano'}.`,
     como,
     papel,
   };
@@ -403,10 +393,11 @@ function recomendarCores(p) {
     'novas-oportunidades': `reconhecer as portas que se abrem, como indica ${C6.oportunidades.nome}`,
   };
   const ctx = { representa };
+  const fontesUsadas = new Set();
   const montar = (sel, dims, papelDe, finDe) => sel.map((s, i) => {
     const mot = motivosDaCor(s.cor, dims, pesos);
     const fin = finDe(s, i);
-    const ex = explicarCor(s.cor, mot, fin, papelDe(s, i, sel), ctx);
+    const ex = explicarCor(s.cor, mot, fin, papelDe(s, i, sel), ctx, fontesUsadas);
     return {
       id: s.cor.id, nome: s.cor.nome, tonalidade: s.cor.tonalidade, hex: s.cor.hex, elemento: s.cor.elemento, elementoNome: NOME_EL[s.cor.elemento],
       classificacao: i === 0 ? 'principal' : 'complementar', finalidade: fin, finalidadeNome: K.FINALIDADES[fin],
@@ -417,10 +408,9 @@ function recomendarCores(p) {
   });
   const relTexto = (a, b) => {
     const r = E.relacao(a.cor.elemento, b.cor.elemento);
-    return r === 'mesmo' ? `as duas são do mesmo elemento (${NOME_EL[a.cor.elemento]}), em tonalidades diferentes`
-      : r === 'gera' ? `no ciclo dos elementos, ${art(a.cor.elemento)} gera ${art(b.cor.elemento)}, então uma cor alimenta a outra`
-        : r === 'gerado' ? `no ciclo dos elementos, ${art(b.cor.elemento)} gera ${art(a.cor.elemento)}, então ela dá sustentação à principal`
-          : `${art(a.cor.elemento)} e ${art(b.cor.elemento)} se equilibram: uma traz o que falta à outra, sem que isso seja sinal de conflito`;
+    return r === 'mesmo' ? 'são da mesma família de cores'
+      : r === 'gera' || r === 'gerado' ? 'uma cor fortalece a outra'
+        : 'uma equilibra a outra';
   };
   const usadasPassagem = [];
   const finPassagem = (s) => {
@@ -430,15 +420,15 @@ function recomendarCores(p) {
     return f;
   };
   const coresPassagem = montar(passagem, dimsPassagem, (s, i, sel) => (i === 0
-    ? `É a cor principal da virada porque foi a que mais se repetiu entre os sinais da sua consulta — cartas, números e calendário chinês — à frente de ${sel[1] ? sel[1].cor.nome.toLowerCase() : 'todas as outras cores avaliadas'}.`
-    : `Complementa ${sel[0].cor.nome.toLowerCase()}: ${relTexto(sel[0], s)}.`), finPassagem);
+    ? 'É a cor mais forte da sua virada.'
+    : `Combina com ${sel[0].cor.nome.toLowerCase()}: ${relTexto(sel[0], s)}.`), finPassagem);
   const coresAno = montar(ano, dimsAno, (s, i, sel) => (i === 0
-    ? `É a cor predominante de ${anoNovo} porque representa o principal direcionamento da consulta para o novo ciclo.`
-    : `Entra como complementar para ${K.FINALIDADES[finsDoAno[i]]}, outro aspecto que a sua consulta destaca; ${relTexto(sel[0], s)}.`), (s, i) => finsDoAno[i]);
+    ? `É a cor que mais combina com o seu ${anoNovo}.`
+    : `Ajuda em ${K.FINALIDADES[finsDoAno[i]]}, outro ponto forte da sua consulta.`), (s, i) => finsDoAno[i]);
 
   const complementamPassagem = coresPassagem.length > 1
-    ? `${coresPassagem.map((c) => c.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')} se complementam: ${passagem.slice(1).map((s) => relTexto(passagem[0], s)).join('; ')}.`
-    : `Para a virada, a sua consulta fundamentou uma única cor com força suficiente; ela pode ser usada sozinha ou com neutros.`;
+    ? `Use ${coresPassagem[0].nome.toLowerCase()} em destaque e ${coresPassagem.slice(1).map((c) => c.nome.toLowerCase()).join(' ou ')} nos detalhes: ${relTexto(passagem[0], passagem[1])}.`
+    : `Na virada, a sua cor é uma só: use em destaque, com branco ou tons neutros.`;
 
   // combinações por finalidade (só finalidades fundamentadas)
   const paleta = [...coresPassagem, ...coresAno.filter((c) => !coresPassagem.some((x) => x.id === c.id))];
@@ -459,14 +449,13 @@ function recomendarCores(p) {
     const r = E.relacao(a.elemento, b.elemento);
     return {
       finalidade: K.FINALIDADES[f].charAt(0).toUpperCase() + K.FINALIDADES[f].slice(1), finalidadeId: f, cores: [a.hex, b.hex],
-      explicacao: `${a.nome} traz ${E.ELEMENTOS[a.elemento].simbolos[0]} e ${b.nome.toLowerCase()} traz ${E.ELEMENTOS[b.elemento].simbolos[0]}; ${r === 'gera' ? `${art(a.elemento)} alimenta ${art(b.elemento)}` : r === 'gerado' ? `${art(b.elemento)} alimenta ${art(a.elemento)}` : r === 'mesmo' ? 'são do mesmo elemento e reforçam a intenção' : 'uma equilibra a outra'}. Na sua consulta, ${K.FINALIDADES[f]} aparece em ${(fontesDaFinalidade(f, dimsAno) || 'mais de um indicador')}.`,
+      explicacao: `${a.nome} com ${b.nome.toLowerCase()}: ${E.ELEMENTOS[a.elemento].simbolos[0]} e ${E.ELEMENTOS[b.elemento].simbolos[a.elemento === b.elemento ? 2 : 0]} juntos. Use ${QUANDO[f] ? QUANDO[f].replace(/^(em|nos|ao|quando|nas|na|no) /, (m) => m) : 'quando precisar'}.`,
     };
   }).filter(Boolean);
 
   const sugestoes = [
-    `Na virada, use ${coresPassagem[0].nome.toLowerCase()} em destaque${coresPassagem[1] ? ` e ${coresPassagem.slice(1).map((c) => c.nome.toLowerCase()).join(' ou ')} em detalhes` : ''}.`,
-    `Ao longo de ${anoNovo}, mantenha ${coresAno[0].nome.toLowerCase()} por perto em objetos do dia a dia, como agenda, bolsa ou ambiente de trabalho.`,
-    'Se uma cor não combinar com o seu estilo, use-a em detalhes: um acessório, um objeto ou um caderno já cumprem o papel simbólico.',
+    `Ao longo de ${anoNovo}, deixe ${coresAno[0].nome.toLowerCase()} por perto: na agenda, na bolsa ou na mesa de trabalho.`,
+    'Não gosta de usar a cor na roupa? Um detalhe já vale: um acessório, um objeto ou um caderno.',
   ];
 
   const calendario = nasc && ciclos ? {

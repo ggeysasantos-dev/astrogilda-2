@@ -98,15 +98,12 @@
       b.disabled = true;
       fetch('/api/tarot/tiragens/' + encodeURIComponent(b.dataset.id) + '/relatorio', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome: dados.nome, dataNascimento: dados.dataNascimento, baixar: !ver }),
+        body: JSON.stringify({ nome: dados.nome, dataNascimento: dados.dataNascimento, link: true }),
       }).then(function (r) {
-        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(erroDe(j)); });
-        return r.blob();
-      }).then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        if (janela) janela.location.href = url;
-        else { var a = document.createElement('a'); a.href = url; a.download = 'Meu-Portal-Astrogilda.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
-        setTimeout(function () { URL.revokeObjectURL(url); }, 120000);
+        return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(erroDe(j)); return j; });
+      }).then(function (j) {
+        if (janela) janela.location.href = j.url;
+        else window.location.href = j.url + '?baixar=1';
       }).catch(function (e) { if (janela) janela.close(); $('erro').textContent = e.message; })
         .then(function () { b.disabled = false; });
     });

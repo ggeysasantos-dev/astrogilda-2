@@ -195,3 +195,74 @@ a.btn-fantasma { text-decoration: none; display: inline-flex; align-items: cente
 .paleta { display: flex; gap: 8px; margin: 8px 0 12px; }
 .paleta span { width: 44px; height: 44px; border-radius: 10px; border: 2px solid rgba(243,217,139,.6); }
 .bloco-cor h4 { color: #c99a3b; font-family: Manrope, sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 12px 0 2px; }
+.areas .area { margin: 0 0 12px; }
+.areas h4 { color: #c99a3b; font-family: Manrope, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 2px; }
+.sem-pele { margin-top: 12px; border-top: 1px dashed rgba(201,154,59,.5); padding-top: 8px; }
+.sem-pele summary { cursor: pointer; color: #c99a3b; font-weight: 600; }
+
+/* =====================================================================
+   TEMA CLARO E ACOLHEDOR (dez/2026)
+   A pessoa chega aflita: tudo claro, com luz do dia, marfim, dourado e cores alegres.
+   ===================================================================== */
+:root {
+  --noite: #FFF9EE;
+  --texto: #3B2A3F;
+  --texto-suave: #7A6A7E;
+  --ouro: #C9973A;
+  --ouro-claro: #B07D1A;
+  --violeta: #A855F7;
+  --magenta: #EC4899;
+  --sombra-carta: 4px 8px 10px rgba(122, 78, 34, .28), 1px 2px 2px rgba(122, 78, 34, .22);
+}
+html, body { background: var(--noite); color: var(--texto); }
+.palco { background: radial-gradient(ellipse at 50% 30%, #FFFDF7 0%, #F6E6CF 80%); }
+.ornamentos { mix-blend-mode: normal; opacity: .75; }
+.luz { mix-blend-mode: soft-light; opacity: .5; }
+.topo { background: linear-gradient(rgba(255, 249, 238, .92), rgba(255, 249, 238, 0)); }
+.marca { color: #7B3FA0; }
+.marca span { color: #EC4899; }
+.btn-fantasma { background: rgba(255, 255, 255, .85); border: 1px solid rgba(201, 151, 58, .55); color: #7B3FA0; backdrop-filter: blur(4px); }
+.btn-fantasma.ativo { background: rgba(168, 85, 247, .12); }
+.fala { background: linear-gradient(180deg, rgba(255, 253, 248, .96), rgba(255, 246, 232, .97)); border: 1px solid rgba(201, 151, 58, .5);
+  box-shadow: 0 10px 30px rgba(122, 78, 34, .18); color: var(--texto); }
+.fala-texto em, .fala em { color: #A855F7; }
+.btn-ouro { background: linear-gradient(90deg, #A855F7, #EC4899); color: #fff; box-shadow: 0 6px 16px rgba(168, 85, 247, .28); }
+.btn-linha { background: #fff; color: #7B3FA0; border: 1px solid rgba(168, 85, 247, .45); }
+.contador { color: var(--texto-suave); }
+.modal { background: rgba(255, 246, 232, .7); }
+.cartao-modal { background: linear-gradient(180deg, #FFFFFF, #FFF8EE); border: 1px solid rgba(201, 151, 58, .45); box-shadow: 0 20px 60px rgba(122, 78, 34, .22); color: var(--texto); }
+.cartao-modal h1, .cartao-modal h2 { color: #7B3FA0; }
+.cartao-modal input, .cartao-modal select { background: #FFF9EE; color: var(--texto); border: 1px solid #E6D3B8; }
+.sub, .privacidade { color: var(--texto-suave); }
+.erros { color: #C2185B; }
+.figura-carta img { box-shadow: 0 10px 26px rgba(122, 78, 34, .3); }
+.painel { background: linear-gradient(180deg, #FFFFFF, #FFF8EE); border-left: 1px solid rgba(201, 151, 58, .4); box-shadow: -16px 0 40px rgba(122, 78, 34, .18); color: var(--texto); }
+.painel-cabeca { border-bottom: 1px solid rgba(201, 151, 58, .3); }
+.painel-cabeca h2 { color: #7B3FA0; }
+.btn-fechar { color: #7B3FA0; }
+.bloco-leitura { border-bottom: 1px solid rgba(201, 151, 58, .2); }
+.bloco-leitura h3, .titulo-secao { color: #7B3FA0; }
+.bloco-sintese { border: 1px solid rgba(168, 85, 247, .25); background: rgba(168, 85, 247, .06); }
+.bloco-sintese h3 { color: #A855F7; }
+.sobretitulo, .numeros-portal dt, .resumo-portal dt, .bloco-banho h4, .bloco-cor h4, .areas h4, .sem-pele summary, .transicao-anos .seta { color: #C2410C; }
+.lista-mesa li span, .transicao-anos span, .transicao-anos em { color: var(--texto-suave); }
+.lista-mesa button, .carta-nome button, .bloco-leitura .carta-nome button { color: #A855F7; }
+.transicao-anos strong, .palavra-ano { color: #A855F7; }
+.afirmacao, .assinatura { color: #B83280; }
+.tipo-relacao { color: #7B3FA0; border-color: rgba(168, 85, 247, .4); background: rgba(168, 85, 247, .08); }
+.bloco-palavra { border: 1px solid rgba(255, 182, 41, .6); background: rgba(255, 182, 41, .08); }
+.cor-cabeca .amostra, .paleta span { border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(201, 151, 58, .6); }
+.nota-responsabilidade { color: var(--texto-suave); }
+@media (max-width: 900px) {
+  .painel { border-top: 1px solid rgba(201, 151, 58, .4); box-shadow: 0 -16px 40px rgba(122, 78, 34, .18); }
+}
+.fala-texto { color: var(--texto); }
+@media (max-width: 600px) {
+  .topo { gap: 8px; padding-left: 12px; padding-right: 10px; }
+  .marca { font-size: 15px; letter-spacing: .1em; }
+  .marca span { font-size: 11px; }
+  .acoes-topo { gap: 4px; }
+  .btn-fantasma { padding: 5px 9px; font-size: 12px; white-space: nowrap; }
+  .marca { font-size: 13px; letter-spacing: .08em; }
+  .btn-fantasma { padding: 5px 8px; }
+}

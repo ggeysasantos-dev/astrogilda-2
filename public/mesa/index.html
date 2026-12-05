@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Astrogilda — Mesa de Tarô</title>
-  <meta name="theme-color" content="#140910">
+  <meta name="theme-color" content="#FFF9EE">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c1033'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23e8c77a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
   <header class="topo">
     <div class="marca">Astrogilda<span>Tarô Itinerante</span></div>
     <nav class="acoes-topo">
-      <a href="historico.html" class="btn-fantasma so-largo">Minhas consultas</a>
+      <a href="historico.html" class="btn-fantasma"><span class="so-largo">Minhas </span>consultas</a>
       <button type="button" id="btnIdentificacao" class="btn-fantasma" disabled><span class="so-largo">Minha </span>identificação</button>
       <button type="button" id="btnMesa" class="btn-fantasma" disabled>Mesa</button>
       <button type="button" id="btnLeitura" class="btn-fantasma" disabled>Leitura</button>
@@ -57,34 +57,6 @@
       <ul id="errosId" class="erros" aria-live="assertive"></ul>
       <button type="submit" class="btn-ouro">Sentar-me à mesa</button>
       <p class="privacidade">Seus dados servem só para os cálculos desta consulta e não influenciam o sorteio das cartas.</p>
-    </form>
-  </div>
-
-  <!-- Banhos personalizados (Módulo 06): restrições para segurança -->
-  <div id="modalBanhos" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloBanhos">
-    <form id="formBanhos" class="cartao-modal" novalidate>
-      <button type="button" class="btn-fechar" data-fechar="modalBanhos" aria-label="Fechar">×</button>
-      <h2 id="tituloBanhos">Seu ritual personalizado da virada</h2>
-      <p class="sub">A Astrogilda vai escolher dois banhos de ervas para você, a partir das suas cartas e dos seus números. Para escolher com segurança, marque o que se aplica a você. Essas respostas não ficam guardadas.</p>
-      <fieldset class="restricoes">
-        <legend>Tenho alergia ou sensibilidade a:</legend>
-        <label><input type="checkbox" name="familia" value="asteraceae"> Camomila, calêndula, girassol ou margaridas</label>
-        <label><input type="checkbox" name="familia" value="lamiaceae"> Alecrim, lavanda, manjericão, hortelã ou erva-cidreira</label>
-        <label><input type="checkbox" name="familia" value="rosaceae"> Rosas</label>
-        <label><input type="checkbox" name="familia" value="lauraceae"> Louro</label>
-        <label><input type="checkbox" name="familia" value="poaceae"> Capim-limão</label>
-        <label><input type="checkbox" name="familia" value="malvaceae"> Malva</label>
-      </fieldset>
-      <fieldset class="restricoes">
-        <legend>Também:</legend>
-        <label><input type="checkbox" name="peleSensivel"> Tenho pele sensível</label>
-        <label><input type="checkbox" name="gestacaoOuAmamentacao"> Estou grávida ou amamentando</label>
-        <label><input type="checkbox" name="peleLesionadaOuDermatite"> Estou com dermatite, feridas ou irritação na pele</label>
-        <label><input type="checkbox" name="semContatoComPele"> Prefiro um ritual sem contato com a pele</label>
-      </fieldset>
-      <ul id="errosBanhos" class="erros" aria-live="assertive"></ul>
-      <button type="submit" class="btn-ouro">Preparar meus banhos</button>
-      <p class="privacidade">Os banhos são rituais simbólicos e opcionais. Não são tratamento e não garantem resultados.</p>
     </form>
   </div>
 

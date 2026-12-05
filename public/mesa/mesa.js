@@ -130,7 +130,7 @@
   // ------------------------------------------------------------------ ornamentos dourados sobre a toalha
   function desenharOrnamentos(formato, legendas) {
     var g = [];
-    var ouro = 'stroke="#f0cf7a" fill="none"';
+    var ouro = 'stroke="#C9973A" fill="none"';
     if (formato === 'circular') {
       g.push('<ellipse cx="500" cy="320" rx="455" ry="305" ' + ouro + ' stroke-width="2"/>');
       g.push('<ellipse cx="500" cy="320" rx="440" ry="292" ' + ouro + ' stroke-width="0.8" stroke-dasharray="3 7"/>');
@@ -139,7 +139,7 @@
         var x1 = 500 + 440 * Math.cos(a), y1 = 320 + 292 * Math.sin(a);
         var x2 = 500 + 470 * Math.cos(a), y2 = 320 + 312 * Math.sin(a);
         g.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" ' + ouro + ' stroke-width="1.2"/>');
-        g.push('<circle cx="' + (500 + 455 * Math.cos(a + 0.26)) + '" cy="' + (320 + 305 * Math.sin(a + 0.26)) + '" r="2.4" fill="#f0cf7a"/>');
+        g.push('<circle cx="' + (500 + 455 * Math.cos(a + 0.26)) + '" cy="' + (320 + 305 * Math.sin(a + 0.26)) + '" r="2.4" fill="#C9973A"/>');
       }
     } else if (formato === 'oval') {
       g.push('<ellipse cx="500" cy="320" rx="470" ry="296" ' + ouro + ' stroke-width="1.8"/>');
@@ -151,14 +151,14 @@
     }
     // símbolos dos cantos: sol, lua, estrela e olho
     g.push(sol(58, 58, 18));
-    g.push('<path d="M942,40 a18,18 0 1,0 0,36 a14,14 0 1,1 0,-36 z" fill="#f0cf7a" opacity="0.9"/>');
+    g.push('<path d="M942,40 a18,18 0 1,0 0,36 a14,14 0 1,1 0,-36 z" fill="#C9973A" opacity="0.9"/>');
     g.push(estrela(58, 582, 16));
-    g.push('<path d="M922,582 q20,-16 40,0 q-20,16 -40,0 z" ' + ouro + ' stroke-width="1.5"/><circle cx="942" cy="582" r="5" fill="#f0cf7a"/>');
+    g.push('<path d="M922,582 q20,-16 40,0 q-20,16 -40,0 z" ' + ouro + ' stroke-width="1.5"/><circle cx="942" cy="582" r="5" fill="#C9973A"/>');
     (legendas || []).forEach(function (l) {
       var largura = l.texto.length * 11 + 40;
       g.push('<line x1="' + (l.x - largura / 2 - 70) + '" y1="' + (l.y - 5) + '" x2="' + (l.x - largura / 2) + '" y2="' + (l.y - 5) + '" ' + ouro + ' stroke-width="0.8"/>');
       g.push('<line x1="' + (l.x + largura / 2) + '" y1="' + (l.y - 5) + '" x2="' + (l.x + largura / 2 + 70) + '" y2="' + (l.y - 5) + '" ' + ouro + ' stroke-width="0.8"/>');
-      g.push('<text class="legenda-mesa" x="' + l.x + '" y="' + l.y + '" text-anchor="middle" fill="#f0cf7a" font-family="Marcellus, serif" font-size="17" letter-spacing="3">' + esc(l.texto) + '</text>');
+      g.push('<text class="legenda-mesa" x="' + l.x + '" y="' + l.y + '" text-anchor="middle" fill="#C9973A" font-family="Marcellus, serif" font-size="17" letter-spacing="3">' + esc(l.texto) + '</text>');
     });
     $('ornamentos').innerHTML = g.join('');
   }
@@ -169,10 +169,10 @@
       var rr = i % 2 === 0 ? r : r * 0.38;
       p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1));
     }
-    return '<polygon points="' + p.join(' ') + '" fill="#f0cf7a"/>';
+    return '<polygon points="' + p.join(' ') + '" fill="#C9973A"/>';
   }
   function sol(cx, cy, r) {
-    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r * 0.45 + '" fill="#f0cf7a"/>';
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r * 0.45 + '" fill="#C9973A"/>';
     for (var i = 0; i < 12; i += 1) {
       var a = (i * Math.PI) / 6;
       s += '<line x1="' + (cx + r * 0.6 * Math.cos(a)) + '" y1="' + (cy + r * 0.6 * Math.sin(a)) + '" x2="' + (cx + r * Math.cos(a)) + '" y2="' + (cy + r * Math.sin(a)) + '" stroke="#f0cf7a" stroke-width="1.6"/>';
@@ -577,19 +577,26 @@
       },
       resumo: function () {
         var r = it.resumo;
+        var areas = r.areas || {};
+        var ordemAreas = ['saude', 'trabalho', 'financas', 'familia', 'amor'];
+        var htmlAreas = ordemAreas.filter(function (k) { return areas[k]; }).map(function (k) {
+          return '<div class="area"><h4>' + esc(areas[k].titulo) + '</h4><p>' + esc(areas[k].texto) + '</p></div>';
+        }).join('');
         var itens = [['O que levar', r.levar], ['O que agradecer', r.agradecer], ['O que deixar para trás', r.deixarParaTras],
-          ['Oportunidades a observar', r.oportunidades], ['Onde focar', r.foco], ['Conselho a seguir', r.conselho]];
-        return '<h3 class="titulo-secao">Resumo da consulta</h3><dl class="resumo-portal">' + itens.map(function (x) {
-          return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>';
-        }).join('') + '</dl>';
+          ['Oportunidades', r.oportunidades], ['Onde focar', r.foco], ['Conselho', r.conselho]];
+        return (htmlAreas ? '<h3 class="titulo-secao">Como fica o seu ' + esc(it.transicao.anoNovo) + '</h3><section class="bloco-leitura areas">' + htmlAreas + '</section>' : '') +
+          '<h3 class="titulo-secao">Resumo da consulta</h3><dl class="resumo-portal">' + itens.map(function (x) {
+            return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>';
+          }).join('') + '</dl>';
       },
       ritual: function () {
         var b = estado.banhos;
         if (!b) {
-          return '<section class="bloco-sintese"><h3>Seu ritual personalizado da virada</h3><p>A Astrogilda escolhe dois banhos de ervas para você, um de limpeza e renovação e outro de prosperidade e abertura de caminhos, a partir das suas cartas e dos seus números.</p>' +
-            '<p><button type="button" class="btn-ouro btn-pequeno" data-preparar-banhos>Preparar meus banhos</button></p></section>';
+          return '<section class="bloco-sintese"><h3>Seu ritual personalizado da virada</h3><p>A Astrogilda separou dois banhos para você, a partir das suas cartas: um de limpeza e renovação e outro de prosperidade e abertura de caminhos.</p>' +
+            '<p><button type="button" class="btn-ouro btn-pequeno" data-preparar-banhos>Ver meus banhos</button></p></section>';
         }
         return '<h3 class="titulo-secao">Seu ritual personalizado da virada</h3>' + [b.limpeza, b.prosperidade].map(function (x, i) {
+          var sp = b.semPele ? (i === 0 ? b.semPele.limpeza : b.semPele.prosperidade) : null;
           return '<section class="bloco-leitura bloco-banho"><p class="sobretitulo">' + (i === 0 ? 'Banho de limpeza e renovação' : 'Banho de prosperidade e abertura de caminhos') + '</p>' +
             '<h3>' + esc(x.titulo) + '</h3><p>' + esc(x.justificativa) + '</p>' +
             '<h4>Ingredientes</h4><ul>' + x.ingredientes.map(function (g) { return '<li><strong>' + esc(g.nome) + '</strong> — ' + esc(g.quantidade) + '<br><span class="sub">' + esc(g.significado) + (g.substituicoes && g.substituicoes.length ? ' Pode substituir por: ' + esc(g.substituicoes.join(' ou ')) + '.' : '') + '</span></li>'; }).join('') + '</ul>' +
@@ -598,7 +605,11 @@
             '<h4>Modo de utilização</h4><ol>' + x.uso.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
             '<h4>Momento sugerido</h4><p>' + esc(x.momento) + '</p>' +
             '<h4>Mentalização</h4><p class="afirmacao">“' + esc(x.mentalizacao) + '”</p>' +
-            '<h4>Cuidados e contraindicações</h4><ul class="cuidados">' + x.cuidados.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>';
+            '<h4>Cuidados e contraindicações</h4><ul class="cuidados">' + x.cuidados.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+            (sp ? '<details class="sem-pele"><summary>Tem alergia, está grávida ou com a pele sensível? Veja a versão sem contato com a pele</summary>' +
+              '<h4>' + esc(sp.titulo) + '</h4><p>Você vai precisar de: ' + esc(sp.ingredientes.map(function (g) { return g.nome.toLowerCase() + ' (' + g.quantidade + ')'; }).join(', ')) + '.</p>' +
+              '<ol>' + sp.preparo.concat(sp.uso).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+              '<p class="afirmacao">“' + esc(sp.mentalizacao) + '”</p></details>' : '') + '</section>';
         }).join('') + (b.provisorio ? '<p class="nota-responsabilidade">Modo de teste: há receitas ainda em revisão.</p>' : '');
       },
       cores: function () {
@@ -609,12 +620,10 @@
         }
         var ficha = function (x, rotulo) {
           return '<section class="bloco-leitura bloco-cor"><div class="cor-cabeca"><span class="amostra" style="background:' + esc(x.hex) + '"></span><div><p class="sobretitulo">' + esc(rotulo) + '</p>' +
-            '<h3>' + esc(x.nome) + ' <span class="tipo-relacao">' + esc(x.elementoNome) + '</span></h3><p class="sub">' + esc(x.tonalidade) + ' · ' + esc(x.hex) + ' · ' + esc(x.finalidadeNome) + '</p></div></div>' +
-            '<h4>Por que esta cor foi escolhida para você</h4><p>' + esc(x.justificativa) + '</p>' +
-            '<h4>O que ela representa</h4><p>' + esc(x.representa) + '</p>' +
-            '<h4>Quando usar</h4><p>' + esc(x.quando) + '</p>' +
-            '<h4>Como usar</h4><p>' + esc(x.usos.join(' · ')) + '</p>' +
-            '<h4>' + (x.classificacao === 'principal' ? 'Por que é a principal' : 'Por que é complementar') + '</h4><p>' + esc(x.papel) + '</p></section>';
+            '<h3>' + esc(x.nome) + '</h3><p class="sub">' + esc(x.papel) + '</p></div></div>' +
+            '<p>' + esc(x.justificativa) + '</p>' +
+            '<p><strong>Para que serve:</strong> ' + esc(x.representa) + ' ' + esc(x.quando) + '</p>' +
+            '<p><strong>Como usar:</strong> ' + esc(x.usos.join(' · ')) + '</p></section>';
         };
         return '<h3 class="titulo-secao">Suas cores de sorte</h3>' +
           (c.calendario ? '<p class="sub">' + esc(c.calendario.nota) + '</p>' : '') +
@@ -702,37 +711,12 @@
     }).catch(function () { return null; });
   }
 
-  /** Pergunta as restrições (que não são guardadas) e prepara os banhos. Resolve com os banhos. */
+  /** Prepara os banhos a partir da leitura (sem questionário: os cuidados e a versão sem contato com a pele vêm junto). */
   function prepararBanhos() {
-    return new Promise(function (resolve, reject) {
-      var obterDados = estado.consulente ? Promise.resolve(estado.consulente) : pedirIdentificacao(true).then(function () { return estado.consulente; });
-      obterDados.then(function (dados) {
-        var modal = $('modalBanhos');
-        var form = $('formBanhos');
-        form.reset();
-        $('errosBanhos').innerHTML = '';
-        modal.classList.remove('oculto');
-        form.onsubmit = function (ev) {
-          ev.preventDefault();
-          var botao = form.querySelector('button[type=submit]');
-          botao.disabled = true;
-          var restricoes = {
-            alergiaFamilias: Array.prototype.map.call(form.querySelectorAll('input[name=familia]:checked'), function (i) { return i.value; }),
-            peleSensivel: form.peleSensivel.checked, gestacaoOuAmamentacao: form.gestacaoOuAmamentacao.checked,
-            peleLesionadaOuDermatite: form.peleLesionadaOuDermatite.checked, semContatoComPele: form.semContatoComPele.checked,
-          };
-          post('/api/tarot/tiragens/' + encodeURIComponent(estado.tiragem.id) + '/banhos', { nome: dados.nome, dataNascimento: dados.dataNascimento, restricoes: restricoes })
-            .then(function (j) {
-              estado.banhos = j.banhos;
-              modal.classList.add('oculto');
-              renderizarLeitura();
-              resolve(j.banhos);
-            })
-            .catch(function (e) { $('errosBanhos').innerHTML = '<li>' + esc(e.message) + '</li>'; })
-            .then(function () { botao.disabled = false; });
-        };
-      }).catch(reject);
-    });
+    var obterDados = estado.consulente ? Promise.resolve(estado.consulente) : pedirIdentificacao(true).then(function () { return estado.consulente; });
+    return obterDados.then(function (dados) {
+      return post('/api/tarot/tiragens/' + encodeURIComponent(estado.tiragem.id) + '/banhos', { nome: dados.nome, dataNascimento: dados.dataNascimento, restricoes: {} });
+    }).then(function (j) { estado.banhos = j.banhos; renderizarLeitura(); return j.banhos; });
   }
 
   // ------------------------------------------------------------------ cores (Módulo 07)
@@ -762,7 +746,7 @@
    * acao: 'ver' (abre em nova aba), 'baixar' ou 'imprimir'.
    */
   function gerarRelatorio(formato, botao, acao) {
-    var janela = acao === 'ver' ? window.open('', '_blank') : null; // abre já no clique (evita bloqueio de pop-up)
+    var janela = acao === 'ver' || acao === 'imprimir' ? window.open('', '_blank') : null; // abre já no clique (evita bloqueio de pop-up)
     if (janela) janela.document.write('<p style="font-family:sans-serif;padding:24px">A Astrogilda está preparando o seu relatório…</p>');
     var precisaBanhos = formato !== 'termico' && estado.interpretacao.formato === 'portal-ano-novo' && !estado.banhos;
     var antes = (precisaBanhos ? carregarBanhos().then(function (b) { return b || prepararBanhos(); }) : Promise.resolve())
@@ -771,34 +755,25 @@
     return obterDados.then(function (dados) {
       botao.disabled = true;
       $('avisoAcoes').textContent = 'Preparando o seu relatório… isso leva alguns segundos.';
-      return fetch('/api/tarot/tiragens/' + encodeURIComponent(estado.tiragem.id) + '/relatorio', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome: dados.nome, dataNascimento: dados.dataNascimento, formato: formato, baixar: acao === 'baixar' }),
+      return post('/api/tarot/tiragens/' + encodeURIComponent(estado.tiragem.id) + '/relatorio', {
+        nome: dados.nome, dataNascimento: dados.dataNascimento, formato: formato, link: true,
       });
-    }).then(function (r) {
-      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.erro || (j.erros && j.erros.map(function (e) { return e.mensagem; }).join(' ')) || 'Não foi possível gerar o relatório.'); });
-      var tipo = r.headers.get('X-Astrogilda-Relatorio');
-      return r.blob().then(function (blob) { return { blob: blob, tipo: tipo }; });
-    }).then(function (res) {
-      var url = URL.createObjectURL(res.blob);
-      if (acao === 'ver' && janela) {
-        janela.location.href = url;
+    }).then(function (j) {
+      // link de download comum: funciona em qualquer celular, tablet ou computador
+      if (acao === 'ver') {
+        if (janela) janela.location.href = j.url; else window.location.href = j.url;
       } else if (acao === 'imprimir') {
-        var quadro = document.createElement('iframe');
-        quadro.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-        quadro.src = url;
-        quadro.onload = function () { try { quadro.contentWindow.focus(); quadro.contentWindow.print(); } catch (e) { window.open(url, '_blank'); } };
-        document.body.appendChild(quadro);
+        var w = janela || window.open(j.url, '_blank');
+        if (w && janela) w.location.href = j.url;
       } else {
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = formato === 'termico' ? 'astrogilda-portal-80mm.pdf' : 'Meu-Portal-Astrogilda.pdf';
-        document.body.appendChild(a); a.click(); a.remove();
+        window.location.href = j.url + '?baixar=1';
       }
-      setTimeout(function () { URL.revokeObjectURL(url); }, 120000);
-      $('avisoAcoes').textContent = res.tipo === 'provisorio'
-        ? 'Relatório provisório (modo de teste): os banhos e as cores ainda não estão instalados.'
-        : 'Relatório pronto. Ele fica guardado: você pode baixá-lo de novo em "Minhas consultas".';
+      $('avisoAcoes').textContent = j.tipo === 'provisorio'
+        ? 'Relatório pronto (versão de teste). Se o download não começar, toque aqui: ' : 'Relatório pronto. Se o download não começar, toque aqui: ';
+      var a = document.createElement('a');
+      a.href = j.url + '?baixar=1';
+      a.textContent = 'baixar o PDF';
+      $('avisoAcoes').appendChild(a);
     }).catch(function (e) {
       if (janela) janela.close();
       $('avisoAcoes').textContent = e.message;
@@ -877,10 +852,10 @@
     cv.width = W; cv.height = Hm + rodape;
     var ctx = cv.getContext('2d');
     var g = ctx.createRadialGradient(W * 0.45, Hm * 0.4, 50, W / 2, Hm / 2, W * 0.7);
-    g.addColorStop(0, '#7a2a5a'); g.addColorStop(0.55, '#4e163b'); g.addColorStop(1, '#22071b');
-    ctx.fillStyle = '#140910'; ctx.fillRect(0, 0, W, Hm + rodape);
+    g.addColorStop(0, '#FCE3EF'); g.addColorStop(0.55, '#F6BFD9'); g.addColorStop(1, '#E7A2C8');
+    ctx.fillStyle = '#FFF9EE'; ctx.fillRect(0, 0, W, Hm + rodape);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hm);
-    ctx.strokeStyle = '#d9b25e'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, W - 48, Hm - 48);
+    ctx.strokeStyle = '#C9973A'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, W - 48, Hm - 48);
     ctx.lineWidth = 1.5; ctx.setLineDash([4, 14]); ctx.strokeRect(46, 46, W - 92, Hm - 92); ctx.setLineDash([]);
     var w = t.mesa.larguraCarta * esc2, h = w * PROP;
     var ordem = t.cartas.slice().sort(function (a, b) { return a.camada - b.camada; });
@@ -889,7 +864,7 @@
         ctx.save();
         ctx.translate(c.x * esc2, c.y * esc2);
         ctx.rotate(((c.rot + (c.invertida ? 180 : 0)) * Math.PI) / 180);
-        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetX = c.invertida ? -8 : 8; ctx.shadowOffsetY = c.invertida ? -12 : 12;
+        ctx.shadowColor = 'rgba(122,78,34,.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetX = c.invertida ? -8 : 8; ctx.shadowOffsetY = c.invertida ? -12 : 12;
         ctx.drawImage(imgs[i], -w / 2, -h / 2, w, h);
         ctx.restore();
       });
@@ -900,17 +875,17 @@
         var bx = c.x * esc2 + (deitada ? h / 2 - r - 6 : 0);
         var by = c.y * esc2 + (deitada ? 0 : h / 2 - r - 6);
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(20,9,16,.88)';
+        ctx.fillStyle = 'rgba(255,249,238,.95)';
         ctx.arc(bx, by, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#d9b25e'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#f3d98b'; ctx.font = '600 ' + Math.round(r * 1.1) + 'px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeStyle = '#C9973A'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#7B3FA0'; ctx.font = '600 ' + Math.round(r * 1.1) + 'px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(String(c.ordemRevelacao), bx, by + 1);
       });
-      ctx.fillStyle = '#f3d98b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#7B3FA0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '44px Marcellus, serif';
       ctx.fillText('ASTROGILDA', W / 2, Hm + 46);
-      ctx.fillStyle = '#cdbba3'; ctx.font = 'italic 30px "Cormorant Garamond", serif';
+      ctx.fillStyle = '#B83280'; ctx.font = 'italic 30px "Cormorant Garamond", serif';
       ctx.fillText(t.mesa.rotulo + ' · ' + t.dataConsulta, W / 2, Hm + 90);
       return cv.toDataURL('image/png');
     });
@@ -945,6 +920,7 @@
       renderizarLeitura();
       carregarBanhos().then(function (b) { if (b) renderizarLeitura(); });
       carregarCores().then(function (c) { if (c) renderizarLeitura(); else if (estado.consulente) prepararCores().catch(function () {}); });
+      carregarBanhos().then(function (b) { if (!b && estado.consulente) prepararBanhos().catch(function () {}); });
       $('btnLeitura').disabled = false;
       $('btnMesa').disabled = false;
       enviarImagem();
@@ -1039,7 +1015,7 @@
       });
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') ['modalCarta', 'modalPerfil', 'modalBanhos'].forEach(function (id) { $(id).classList.add('oculto'); });
+      if (ev.key === 'Escape') ['modalCarta', 'modalPerfil'].forEach(function (id) { $(id).classList.add('oculto'); });
     });
     $('btnLeitura').addEventListener('click', abrirPainel);
     $('btnMesa').addEventListener('click', voltarMesa);

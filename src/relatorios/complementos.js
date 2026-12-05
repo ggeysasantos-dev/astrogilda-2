@@ -99,7 +99,8 @@ function validarCores(d) {
   if (!d) return ['cores: o Módulo 07 não entregou as cores desta consulta'];
   const e = [];
   e.push(...validarCor(d.passagem && d.passagem.principal, 'Cor principal da passagem'));
-  if (!lista(d.passagem && d.passagem.complementares)) e.push('Cores complementares da virada: ausentes');
+  // a virada pode ter só a cor principal (o motor escolhe até 2 complementares, e às vezes nenhuma passa na nota mínima)
+  if (!Array.isArray(d.passagem && d.passagem.complementares)) e.push('Cores complementares da virada: ausentes');
   ((d.passagem && d.passagem.complementares) || []).forEach((c, i) => e.push(...validarCor(c, `Cor complementar ${i + 1}`)));
   e.push(...validarCor(d.predominante, 'Cor predominante do novo ano'));
   if (!lista(d.paleta, 1)) e.push('Paleta pessoal anual: sem cores');

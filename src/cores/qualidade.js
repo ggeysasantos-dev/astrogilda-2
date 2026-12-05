@@ -47,7 +47,7 @@ function verificarCores(r, ctx) {
   const cores = coresSelecionadas(r);
   const textos = cores.map((c) => c.justificativa);
   tiragem.cartas.filter((c) => !c.invertida).forEach((c) => {
-    if (textos.some((t) => t.includes(`${c.nome} invertida`))) e.push(`${c.nome} saiu na posição normal, mas uma justificativa a trata como invertida`);
+    if (textos.some((t) => (t.includes(`${c.nome} invertida`) || t.includes(`${c.nome} invertido`)))) e.push(`${c.nome} saiu na posição normal, mas uma justificativa a trata como invertida`);
   });
   // 4. cor × elemento × banco; pontuação
   cores.forEach((c) => {

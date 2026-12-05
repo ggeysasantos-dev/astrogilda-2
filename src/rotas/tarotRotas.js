@@ -34,6 +34,21 @@ function somenteAdmin(req, res, next) {
   return next();
 }
 
+/**
+ * Entrega de PDF por link temporário: o PDF fica na memória por 15 minutos e é baixado por um GET comum.
+ * Isso funciona em qualquer navegador de celular e tablet (o download por "blob" falha em vários).
+ * O link é aleatório e expira; o conteúdo não é gravado em disco por aqui.
+ */
+const PDFS_TEMPORARIOS = new Map();
+function guardarPdfTemporario(pdf, nomeArquivo) {
+  const agora = Date.now();
+  for (const [k, v] of PDFS_TEMPORARIOS) if (v.expira < agora) PDFS_TEMPORARIOS.delete(k);
+  while (PDFS_TEMPORARIOS.size > 60) PDFS_TEMPORARIOS.delete(PDFS_TEMPORARIOS.keys().next().value);
+  const token = require('crypto').randomBytes(24).toString('hex');
+  PDFS_TEMPORARIOS.set(token, { pdf, nomeArquivo, expira: agora + 15 * 60 * 1000 });
+  return token;
+}
+
 /** Limite simples por IP para rotas que recebem nome e data (evita tentativas em massa). */
 function limitador(maximo, janelaMs) {
   const contagem = new Map();
@@ -193,6 +208,10 @@ function criarRotasTarot(opcoes = {}) {
         res.setHeader('X-Astrogilda-Relatorio', r.meta.provisorio ? 'provisorio' : 'original');
         if (r.meta.provisorio) res.setHeader('X-Astrogilda-Pendencias', encodeURIComponent(r.meta.pendentes.slice(0, 3).join(' | ')));
       }
+      if ((req.body || {}).link) {
+        const token = guardarPdfTemporario(pdf, nomeArquivo);
+        return res.json({ ok: true, url: `/api/relatorios/arquivo/${token}`, nomeArquivo, tipo: res.getHeader('X-Astrogilda-Relatorio') || null });
+      }
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Cache-Control', 'private, no-store');
       res.setHeader('Content-Disposition', `${baixar ? 'attachment' : 'inline'}; filename="${nomeArquivo}"`);
@@ -250,6 +269,19 @@ function criarRotasTarot(opcoes = {}) {
   router.get('/api/admin/banhos/:id/motivos', somenteAdmin, (req, res) => {
     const x = banhos.explicar(req.params.id);
     return x ? res.json({ ok: true, ...x }) : res.status(404).json({ ok: false, erro: 'Sem banhos para esta consulta.' });
+  });
+
+  /** Download do PDF preparado (link temporário). ?baixar=1 força o download; sem ele, abre no navegador. */
+  router.get('/api/relatorios/arquivo/:token', (req, res) => {
+    const item = PDFS_TEMPORARIOS.get(String(req.params.token || ''));
+    if (!item || item.expira < Date.now()) {
+      return res.status(410).type('html').send('<p style="font-family:sans-serif;padding:24px">Este link expirou. Volte à consulta e peça o relatório de novo.</p>');
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Content-Length', item.pdf.length);
+    res.setHeader('Content-Disposition', `${req.query.baixar ? 'attachment' : 'inline'}; filename="${item.nomeArquivo}"`);
+    return res.end(item.pdf);
   });
 
   /** Histórico de relatórios do consulente (identificado por nome completo + data de nascimento). */

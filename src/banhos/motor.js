@@ -254,34 +254,23 @@ function motivosParaTexto(motivos, chave, valor) {
 }
 
 function justificativaLimpeza(ctx, f, rec, principal = f) {
-  const { C, N, motivos } = ctx;
-  const cartasDoMotivo = ['desapego', 'licao', 'gratidao'].filter((id) => motivos.some((m) => m.finalidade === f && m.fonte.startsWith(nomeO(C[id]))));
-  const cartas = (cartasDoMotivo.length ? cartasDoMotivo : ['desapego', 'licao']).map((id) => `${nomeO(C[id])} (${C[id].rotulo.toLowerCase()})`);
-  const numeroMotivo = motivosParaTexto(motivos, 'finalidade', f).find((m) => /ano pessoal|desafio/.test(m.fonte));
-  const par = motivosParaTexto(motivos, 'finalidade', f).find((m) => m.fonte.startsWith('par '));
+  const { C, N } = ctx;
   const partes = [
-    `Na sua consulta, ${listaNatural(cartas)} ${cartas.length > 1 ? 'apontam' : 'aponta'} para ${FINALIDADES[f]} como o gesto mais importante para fechar ${N.anoQueEncerra}: a carta do desapego, ${nomeO(C.desapego)}, fala de ${C.desapego.essencia}, e a da lição, ${nomeO(C.licao)}, deixa um aprendizado ligado a ${C.licao.essencia}.`,
-    numeroMotivo ? `Na numerologia, ${numeroMotivo.fonte.replace(/^ano pessoal (\d+), que se encerra/, 'o seu ano pessoal $1, que se encerra,').replace(/^desafio numerológico atual (\d+)/, 'o seu desafio numerológico atual ($1)')} reforça essa mesma direção.`
-      : `Na numerologia, o seu ano pessoal ${N.apEncerra}, que se encerra, e o seu desafio numerológico ${N.desafio} completam o quadro.`,
-    par ? `A combinação ${par.fonte.replace(/^par /, '')} também pesou na escolha.` : null,
-    `Por isso a escolha foi uma receita feita para ${rec.finalidadeSimbolica.charAt(0).toLowerCase()}${rec.finalidadeSimbolica.slice(1).replace(/\.$/, '')}, com ${listaNatural(rec.ingredientes.map((i) => INGREDIENTES[i.id].nome.toLowerCase()))}.`,
+    `Este banho vem das suas cartas: ${nomeO(C.desapego)} mostra o que soltar (${C.desapego.essencia}) e ${nomeO(C.licao)} mostra o que fica de aprendizado (${C.licao.essencia}).`,
+    `Junto com o seu ano pessoal ${N.apEncerra}, que está terminando, elas pedem ${FINALIDADES[f]} para fechar ${N.anoQueEncerra}.`,
+    principal !== f ? `Entre as receitas do catálogo, esta é a que melhor combina com esse pedido.` : null,
+    `Por isso, é um banho para ${rec.finalidadeSimbolica.charAt(0).toLowerCase()}${rec.finalidadeSimbolica.slice(1).replace(/\.$/, '')}.`,
   ];
-  if (principal !== f) partes.splice(1, 0, `A sua mesa também pede ${FINALIDADES[principal]}; entre as receitas adequadas ao que você informou, esta é a que melhor une as duas intenções.`);
   return contrair(partes.filter(Boolean).join(' '));
 }
 
 function justificativaProsperidade(ctx, d, rec, principal = d) {
-  const { C, N, motivos } = ctx;
-  const cartas = ['oportunidades', 'foco', 'conselho'].filter((id) => motivos.some((m) => m.dimensao === d && m.fonte.startsWith(nomeO(C[id]))));
-  const usadas = (cartas.length ? cartas : ['oportunidades', 'foco']).map((id) => `${nomeO(C[id])} (${C[id].rotulo.toLowerCase()})`);
-  const numeroMotivos = motivosParaTexto(motivos, 'dimensao', d).filter((m) => /ano pessoal|expressão|alma|caminho|personalidade/.test(m.fonte)).slice(0, 2).map((m) => `o seu ${m.fonte}`);
-  const dom = (NUMEROS[N.expressao] || NUMEROS[1]).talentos[0].replace(/\.$/, '').toLowerCase();
+  const { C, N } = ctx;
   const partes = [
-    `Para ${N.anoNovo}, a dimensão da prosperidade que pede mais atenção na sua mesa é ${DIMENSOES[d]}. Ela aparece sobretudo em ${listaNatural(usadas)}. Na sua mesa, a oportunidade (${nomeO(C.oportunidades)}) fala de ${C.oportunidades.essencia}, o foco (${nomeO(C.foco)}) de ${C.foco.essencia} e o conselho (${nomeO(C.conselho)}) de ${C.conselho.essencia}.`,
-    numeroMotivos.length ? `${listaNatural(numeroMotivos).replace(/^o/, 'O')} ${numeroMotivos.length > 1 ? 'reforçam' : 'reforça'} esse caminho.` : `O seu novo ano pessoal ${N.apNovo} acompanha esse movimento.`,
-    `Os talentos do seu número de expressão ${N.expressao} (${dom}) são o recurso que você leva para isso.`,
-    principal !== d ? `A dimensão de ${DIMENSOES[principal]} também aparece com força; entre as receitas adequadas ao que você informou, esta é a que melhor dialoga com a sua mesa.` : null,
-    `Prosperidade, aqui, não é só dinheiro: a receita escolhida foi feita para ${rec.finalidadeSimbolica.charAt(0).toLowerCase()}${rec.finalidadeSimbolica.slice(1).replace(/\.$/, '')}, com ${listaNatural(rec.ingredientes.map((i) => INGREDIENTES[i.id].nome.toLowerCase()))}.`,
+    `Este banho vem das cartas do seu ${N.anoNovo}: ${nomeO(C.oportunidades)} mostra a oportunidade (${C.oportunidades.essencia}) e ${nomeO(C.foco)} mostra onde pôr a energia (${C.foco.essencia}).`,
+    `Com o seu novo ano pessoal ${N.apNovo}, o ponto da prosperidade que mais pede atenção é ${DIMENSOES[d]} — prosperidade não é só dinheiro.`,
+    principal !== d ? `Entre as receitas do catálogo, esta é a que melhor combina com esse pedido.` : null,
+    `Por isso, é um banho para ${rec.finalidadeSimbolica.charAt(0).toLowerCase()}${rec.finalidadeSimbolica.slice(1).replace(/\.$/, '')}.`,
   ];
   return contrair(partes.filter(Boolean).join(' '));
 }
@@ -456,9 +445,14 @@ function selecionarBanhos(p) {
     registro.prosperidade.selecao = { receita: 'alt-prosperidade', motivo: semPele ? 'restricoes' : 'sem-receita-aprovada-ou-permitida' };
   }
   const provisorio = [limpeza, prosperidade].some((b) => b.tipo === 'receita' && b.receita.status !== 'aprovada');
+  // versão sem contato com a pele, sempre disponível (alergia, gestação, pele sensível ou preferência)
+  const versoesSemPele = {
+    limpeza: limpeza.tipo === 'alternativa-simbolica' ? null : alternativaLimpeza(ctx, fLimpeza, mom.limpeza, 'Esta é a versão do ritual sem contato com a pele, para quem tem alergia, está grávida, amamentando, com a pele sensível ou prefere assim.'),
+    prosperidade: prosperidade.tipo === 'alternativa-simbolica' ? null : alternativaProsperidade(ctx, dProsp, mom.prosperidade, 'Esta é a versão do ritual sem contato com a pele, para quem tem alergia, está grávida, amamentando, com a pele sensível ou prefere assim.'),
+  };
   return {
     versaoMotor: VERSAO_MOTOR,
-    limpeza, prosperidade,
+    limpeza, prosperidade, semPele: versoesSemPele,
     afirmacaoGeral: it.afirmacao || null,
     provisorio,
     motivos: registro,

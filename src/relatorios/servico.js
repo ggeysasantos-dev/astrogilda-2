@@ -58,7 +58,7 @@ async function obterRelatorio({ tiragemId, nome, dataNascimento, agora = new Dat
   if (dados.erros.length) {
     const identificacao = dados.erros.filter((e) => e.startsWith('identificação'));
     if (identificacao.length) throw erro(identificacao[0].replace('identificação: ', ''), 422, dados.erros);
-    throw erro('O relatório não passou no controle de qualidade.', 409, dados.erros);
+    if (process.env.ASTROGILDA_DEBUG_QC) console.error(dados.erros); throw erro('O relatório não passou no controle de qualidade.', 409, dados.erros);
   }
   const criadoEm = new Date(Math.floor(agora.getTime() / 1000) * 1000);
   const titulo = tituloDoRelatorio(interpretacao);

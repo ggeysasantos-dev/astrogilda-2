@@ -366,7 +366,20 @@ function ciclo(D, dados, rotulo, titulo, intro, ids, cor) {
   dados.interpretacao.leituras.forEach((l, i) => { if (ids.includes(l.posicaoId)) respostaPergunta(D, dados, l, i + 1); });
 }
 
-function secaoBanho(D, banho, rotulo, titulo, cor) {
+/** Resumo por área: saúde, trabalho, finanças, família e amor. */
+function secaoAreas(D, it) {
+  const areas = (it.resumo && it.resumo.areas) || null;
+  if (!areas) return;
+  D.doc.addPage();
+  tituloSecao(D, 'Resumo do ano', `Como fica o seu ${it.transicao.anoNovo}`, 'Os pontos principais em cada área da vida', C.violeta);
+  const cores = { saude: C.turquesa, trabalho: '#E39A00', financas: C.coral, familia: C.magenta, amor: C.violeta };
+  ['saude', 'trabalho', 'financas', 'familia', 'amor'].forEach((k) => { if (areas[k]) caixaDestaque(D, areas[k].titulo, areas[k].texto, cores[k], { tamanho: 10.5 }); });
+  const r = it.resumo;
+  const itens = [['O que levar', r.levar], ['O que agradecer', r.agradecer], ['O que deixar para trás', r.deixarParaTras], ['Oportunidades', r.oportunidades], ['Onde focar', r.foco], ['Conselho', r.conselho]];
+  caixaDestaque(D, 'Resumo da consulta', itens.map(([a, b]) => `${a}: ${b}`).join('\n'), C.ouro, { tamanho: 10 });
+}
+
+function secaoBanho(D, banho, rotulo, titulo, cor, semPele) {
   const d = D.doc;
   D.doc.addPage();
   tituloSecao(D, rotulo, titulo, banho.titulo && semAcento(banho.titulo) !== semAcento(titulo) ? banho.titulo : null, cor);
@@ -442,6 +455,10 @@ function secaoBanho(D, banho, rotulo, titulo, cor) {
   caixaDestaque(D, 'Momento sugerido', banho.momento, C.solar === cor ? C.coral : '#E39A00');
   caixaDestaque(D, 'Mentalização', banho.mentalizacao, C.magenta, { fonte: 'italico', tamanho: 13 });
   caixaDestaque(D, 'Cuidados e contraindicações', banho.cuidados.map((c) => `• ${c}`).join('\n'), C.coral, { tamanho: 10 });
+  if (semPele) {
+    const passos = [...semPele.preparo, ...semPele.uso].map((t, i) => `${i + 1}. ${t}`).join('\n');
+    caixaDestaque(D, `Sem contato com a pele: ${semPele.titulo}`, `Para quem tem alergia, está grávida, amamentando ou com a pele sensível. Você vai precisar de: ${semPele.ingredientes.map((g) => `${g.nome.toLowerCase()} (${g.quantidade})`).join(', ')}.\n${passos}\nMentalização: “${semPele.mentalizacao}”`, C.violeta, { tamanho: 9.5 });
+  }
   if (banho.receita) {
     D.paragrafo(`${banho.receita.nomeBase} · receita ${banho.receita.id}, versão ${banho.receita.versao}${banho.tipo === 'alternativa-simbolica' ? ' · versão sem contato com a pele' : ''}`, { tamanho: 8, cor: C.suave, depois: 4 });
   }
@@ -462,17 +479,15 @@ function fichaCor(D, cor, rotulo, destaque = false) {
   // formato completo do Módulo 07, com fallback para o contrato simples
   const blocos = cor.representa ? [
     ['Por que esta cor foi escolhida para você', cor.justificativa],
-    ['O que ela representa para você', cor.representa],
-    ['Quando usar', cor.quando],
+    ['Para que ela serve', `${cor.representa} ${cor.quando}`],
     ['Como usar', (cor.usos || []).join(' · ')],
-    [cor.classificacao === 'principal' ? 'Por que ela é a principal' : 'Por que ela é complementar', cor.papel],
   ] : [
     ['Significado', cor.significado],
     ['Por que esta cor é sua', cor.justificativa],
     ...(cor.usos && cor.usos.length ? [['Como usar', cor.usos.join(' · ')]] : []),
   ];
   const hNome = D.altura(cor.nome, 'titulo', destaque ? 19 : 16, { largura: wTx - 96, lineGap: 0 });
-  const sub = [cor.tonalidade, cor.finalidadeNome ? `finalidade: ${cor.finalidadeNome}` : null].filter(Boolean).join(' · ');
+  const sub = [cor.papel || cor.tonalidade, cor.finalidadeNome ? `para ${cor.finalidadeNome}` : null].filter(Boolean).join(' · ');
   const hSub = sub ? D.altura(sub, 'texto', 9, { largura: wTx, lineGap: 1 }) + 4 : 0;
   // cabeçalho (amostra + nome) e o primeiro bloco ficam juntos; os demais blocos podem seguir na página seguinte
   const hPrimeiro = D.altura(blocos[0][1], 'texto', 10, { largura: wTx, lineGap: 2 }) + 16;
@@ -666,11 +681,12 @@ function gerarRelatorioCompleto(dados) {
       secaoMesa(D, dados);
       ciclo(D, dados, 'Perguntas 1 a 3', 'O ciclo que se encerra', it.alquimia.cicloAnterior, ['licao', 'gratidao', 'desapego'], C.coral);
       ciclo(D, dados, 'Perguntas 4 a 6', 'O ciclo que se inicia', it.alquimia.novoCiclo, ['oportunidades', 'foco', 'conselho'], C.turquesa);
+      secaoAreas(D, it);
       const { banhos, cores } = dados.complementos || {};
       // seções 6 e 7
       if (banhos) {
-        secaoBanho(D, banhos.limpeza, 'Seu ritual personalizado da virada', 'Banho de limpeza e renovação', C.turquesa);
-        secaoBanho(D, banhos.prosperidade, 'Seu ritual personalizado da virada', 'Banho de prosperidade e abertura de caminhos', '#E39A00');
+        secaoBanho(D, banhos.limpeza, 'Seu ritual personalizado da virada', 'Banho de limpeza e renovação', C.turquesa, banhos.semPele && banhos.semPele.limpeza);
+        secaoBanho(D, banhos.prosperidade, 'Seu ritual personalizado da virada', 'Banho de prosperidade e abertura de caminhos', '#E39A00', banhos.semPele && banhos.semPele.prosperidade);
       } else {
         pendente(D, 'Rituais', 'Seu ritual personalizado da virada', 'Os banhos personalizados serão gerados pelo Módulo 06. Esta seção aparece aqui assim que ele estiver instalado.');
       }

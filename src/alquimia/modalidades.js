@@ -152,7 +152,7 @@ const MODALIDADES = {
     entrega: {
       formato: 'portal-ano-novo',
       secoes: ['abertura', 'mesa', 'transicao', 'respostas', 'alquimia', 'resumo', 'palavra', 'mensagem'],
-      leituraMin: 600, leituraMax: 2800,
+      leituraMin: 400, leituraMax: 2200,
     },
   },
   'cruz-celta': {

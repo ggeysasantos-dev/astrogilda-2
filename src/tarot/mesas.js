@@ -236,7 +236,7 @@ function posicionarComNaturalidade(mesa, tiragemId) {
     ...p,
     x: Math.round((p.x + ruido(`${tiragemId}|${p.id}|x`) * mesa.deslocamentoNatural) * 10) / 10,
     y: Math.round((p.y + ruido(`${tiragemId}|${p.id}|y`) * mesa.deslocamentoNatural) * 10) / 10,
-    rot: Math.round((p.rot + ruido(`${tiragemId}|${p.id}|r`) * mesa.inclinacaoNatural) * 10) / 10,
+    rot: Math.round((p.rot + ruido(`${tiragemId}|${p.id}|r`) * mesa.inclinacaoNatural) * 10) / 10 + 0, // "+ 0" evita -0 (o JSON não guarda -0)
   }));
 }
 

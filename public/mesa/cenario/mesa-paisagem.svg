@@ -2,43 +2,21 @@
   <!-- Cenário fixo da mesa Astrogilda (paisagem). A área da toalha onde as cartas pousam é
        definida em cenario.js (cantos do quadrilátero). -->
   <defs>
-    <radialGradient id="sala" cx="50%" cy="38%" r="75%">
-      <stop offset="0" stop-color="#3a2028"/>
-      <stop offset="0.55" stop-color="#1c0f16"/>
-      <stop offset="1" stop-color="#0a0508"/>
-    </radialGradient>
-    <linearGradient id="cortina" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2a0a16"/><stop offset="0.08" stop-color="#4a1224"/>
-      <stop offset="0.16" stop-color="#2c0b18"/><stop offset="0.25" stop-color="#521529"/>
-      <stop offset="0.34" stop-color="#2a0a16"/><stop offset="0.45" stop-color="#4c1326"/>
-      <stop offset="0.55" stop-color="#2b0a17"/><stop offset="0.66" stop-color="#501428"/>
-      <stop offset="0.76" stop-color="#2a0a16"/><stop offset="0.86" stop-color="#4a1224"/>
-      <stop offset="1" stop-color="#2a0a16"/>
-    </linearGradient>
-    <linearGradient id="sombraCortina" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#000" stop-opacity="0.65"/><stop offset="0.6" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.8"/>
-    </linearGradient>
+    <radialGradient id="sala" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF9EE"/><stop offset="0.55" stop-color="#F8E9D2"/><stop offset="1" stop-color="#EBD3B3"/></radialGradient>
+    <linearGradient id="cortina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E7D0"/><stop offset="0.12" stop-color="#FDF4E6"/><stop offset="0.25" stop-color="#F3E1C6"/><stop offset="0.4" stop-color="#FFF8EC"/><stop offset="0.55" stop-color="#F4E3CA"/><stop offset="0.7" stop-color="#FFF7EA"/><stop offset="0.85" stop-color="#F2DFC3"/><stop offset="1" stop-color="#FBEFDC"/></linearGradient>
+    <linearGradient id="sombraCortina" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A3B" stop-opacity="0.10"/><stop offset="0.6" stop-color="#C99A3B" stop-opacity="0"/><stop offset="1" stop-color="#B07A45" stop-opacity="0.18"/></linearGradient>
 
     <!-- Madeira -->
-    <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4b2a17"/><stop offset="0.5" stop-color="#6a3b1f"/><stop offset="1" stop-color="#3a1f10"/>
-    </linearGradient>
+    <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCB9A"/><stop offset="0.5" stop-color="#E0B984"/><stop offset="1" stop-color="#CFA06A"/></linearGradient>
     <filter id="veios" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="5" seed="7" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 3.2 -1.25" result="v"/>
       <feComposite in="v" in2="SourceGraphic" operator="in"/>
     </filter>
-    <linearGradient id="bordaMesa" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7a4624"/><stop offset="0.3" stop-color="#4a2611"/><stop offset="1" stop-color="#1c0d05"/>
-    </linearGradient>
+    <linearGradient id="bordaMesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B47E"/><stop offset="0.3" stop-color="#C8955E"/><stop offset="1" stop-color="#A9784A"/></linearGradient>
 
     <!-- Veludo -->
-    <radialGradient id="veludo" cx="48%" cy="42%" r="70%">
-      <stop offset="0" stop-color="#7a2a5a"/>
-      <stop offset="0.45" stop-color="#5a1a44"/>
-      <stop offset="0.8" stop-color="#3a0e2e"/>
-      <stop offset="1" stop-color="#22071b"/>
-    </radialGradient>
+    <radialGradient id="veludo" cx="48%" cy="42%" r="72%"><stop offset="0" stop-color="#FCE3EF"/><stop offset="0.45" stop-color="#F6BFD9"/><stop offset="0.8" stop-color="#EBA0C6"/><stop offset="1" stop-color="#DE8BBA"/></radialGradient>
     <filter id="pelo" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
       <feColorMatrix in="n" type="saturate" values="0" result="g"/>
@@ -46,17 +24,9 @@
       <feComposite in="g2" in2="SourceGraphic" operator="in" result="t"/>
       <feBlend in="SourceGraphic" in2="t" mode="multiply"/>
     </filter>
-    <linearGradient id="dobra" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.12" stop-color="#000" stop-opacity="0"/>
-      <stop offset="0.88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/>
-    </linearGradient>
-    <radialGradient id="brilhoVeludo" cx="30%" cy="22%" r="60%">
-      <stop offset="0" stop-color="#ffc07a" stop-opacity="0.16"/><stop offset="0.5" stop-color="#ff9a5a" stop-opacity="0.05"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bola" cx="38%" cy="32%" r="70%">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.18" stop-color="#dfe9ff" stop-opacity="0.55"/>
-      <stop offset="0.6" stop-color="#6c5aa8" stop-opacity="0.45"/><stop offset="1" stop-color="#1c1240" stop-opacity="0.85"/>
-    </radialGradient>
+    <linearGradient id="dobra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B0508A" stop-opacity="0.18"/><stop offset="0.12" stop-color="#B0508A" stop-opacity="0"/><stop offset="0.88" stop-color="#B0508A" stop-opacity="0"/><stop offset="1" stop-color="#B0508A" stop-opacity="0.18"/></linearGradient>
+    <radialGradient id="brilhoVeludo" cx="30%" cy="22%" r="60%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="0.5" stop-color="#FFF3D6" stop-opacity="0.12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bola" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.25" stop-color="#EAF2FF" stop-opacity="0.7"/><stop offset="0.7" stop-color="#B9A8EA" stop-opacity="0.6"/><stop offset="1" stop-color="#8C7BD0" stop-opacity="0.85"/></radialGradient>
     <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6e19a"/><stop offset="0.45" stop-color="#c99a3b"/><stop offset="1" stop-color="#8a6420"/>
     </linearGradient>
@@ -91,7 +61,7 @@
     </filter>
 
     <g id="vela">
-      <ellipse cx="0" cy="0" rx="34" ry="9" fill="#000" opacity="0.5" filter="url(#desfoqueLeve)"/>
+      <ellipse cx="0" cy="0" rx="34" ry="9" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
       <rect x="-26" y="-1" width="52" height="0" fill="url(#cera)"/>
     </g>
   </defs>
@@ -103,13 +73,19 @@
   <path d="M0,0 H1600 V36 Q800,70 0,36 Z" fill="#c99a3b" opacity="0.18"/>
   <ellipse cx="800" cy="330" rx="760" ry="160" fill="#ff9a40" opacity="0.06" filter="url(#desfoque)"/>
 
+  <!-- Luz do sol entrando pela janela -->
+  <g opacity="0.35">
+    <path d="M980,0 L1180,0 L1500,420 L1180,420 Z" fill="#FFF3C4"/>
+    <path d="M760,0 L860,0 L1060,420 L900,420 Z" fill="#FFF3C4" opacity="0.7"/>
+  </g>
+
   <!-- Mesa de madeira -->
-  <path d="M40,975 L1560,975 L1580,1000 L20,1000 Z" fill="#120804"/>
+  <path d="M40,975 L1560,975 L1580,1000 L20,1000 Z" fill="#C8A27A"/>
   <path d="M40,930 L1560,930 L1560,980 L40,980 Z" fill="url(#bordaMesa)"/>
   <path d="M230,330 L1370,330 L1560,930 L40,930 Z" fill="url(#madeira)"/>
-  <path d="M230,330 L1370,330 L1560,930 L40,930 Z" fill="#000" filter="url(#veios)" opacity="0.9"/>
-  <path d="M230,330 L1370,330 L1374,338 L226,338 Z" fill="#a0602f" opacity="0.5"/>
-  <g stroke="#1b0c04" stroke-width="2" opacity="0.55">
+  <path d="M230,330 L1370,330 L1560,930 L40,930 Z" fill="#000" filter="url(#veios)" opacity="0.25"/>
+  <path d="M230,330 L1370,330 L1374,338 L226,338 Z" fill="#F5DDB5" opacity="0.8"/>
+  <g stroke="#B98A55" stroke-width="2" opacity="0.25">
     <path d="M212,388 L1388,388"/><path d="M186,470 L1414,470"/><path d="M150,585 L1450,585"/><path d="M100,740 L1500,740"/>
   </g>
   <g stroke="#b06c36" stroke-width="1" opacity="0.25">
@@ -117,16 +93,16 @@
   </g>
   <ellipse cx="360" cy="420" rx="300" ry="120" fill="#ffb15c" opacity="0.10" filter="url(#desfoque)"/>
   <ellipse cx="1300" cy="440" rx="260" ry="110" fill="#ffb15c" opacity="0.08" filter="url(#desfoque)"/>
-  <path d="M40,930 L1560,930" stroke="#b5733c" stroke-width="2" opacity="0.55"/>
+  <path d="M40,930 L1560,930" stroke="#F2D3A6" stroke-width="2" opacity="0.8"/>
 
   <!-- Toalha de veludo (sombra, corpo, dobras e franja dourada) -->
-  <path d="M318,388 L1290,388 L1428,906 L178,906 Z" fill="#000" opacity="0.55" filter="url(#desfoque)" transform="translate(10,14)"/>
+  <path d="M318,388 L1290,388 L1428,906 L178,906 Z" fill="#8a5a30" opacity="0.18" filter="url(#desfoque)" transform="translate(10,14)"/>
   <path d="M318,378 L1282,378 L1418,898 L182,898 Z" fill="url(#veludo)" filter="url(#pelo)"/>
   <path d="M318,378 L1282,378 L1418,898 L182,898 Z" fill="url(#dobra)"/>
   <path d="M318,378 L1282,378 L1418,898 L182,898 Z" fill="url(#brilhoVeludo)"/>
-  <path d="M360,400 Q700,430 1000,395" stroke="#000" stroke-opacity="0.18" stroke-width="18" fill="none" filter="url(#desfoque)"/>
+  <path d="M360,400 Q700,430 1000,395" stroke="#B0508A" stroke-opacity="0.10" stroke-width="18" fill="none" filter="url(#desfoque)"/>
   <path d="M230,860 Q760,820 1380,868" stroke="#b0508a" stroke-opacity="0.12" stroke-width="22" fill="none" filter="url(#desfoque)"/>
-  <path d="M182,898 L1418,898 L1424,912 Q1100,930 800,922 Q500,930 176,912 Z" fill="#3a0e2e"/>
+  <path d="M182,898 L1418,898 L1424,912 Q1100,930 800,922 Q500,930 176,912 Z" fill="#D07AAE"/>
   <path d="M318,378 L1282,378 L1418,898 L182,898 Z" fill="none" stroke="url(#ouro)" stroke-width="3" opacity="0.85"/>
   <path d="M330,390 L1270,390 L1400,886 L200,886 Z" fill="none" stroke="url(#ouro)" stroke-width="1" opacity="0.5" stroke-dasharray="2 6"/>
   <g stroke="#c99a3b" stroke-width="1.4" opacity="0.6">
@@ -135,10 +111,10 @@
 
   <!-- Incensário de latão (fundo à direita) com fumaça -->
   <g transform="translate(1235,352)">
-    <ellipse cx="0" cy="22" rx="58" ry="12" fill="#000" opacity="0.55" filter="url(#desfoqueLeve)"/>
+    <ellipse cx="0" cy="22" rx="58" ry="12" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
     <path d="M-46,0 Q-44,22 0,24 Q44,22 46,0 Z" fill="url(#latao)"/>
-    <ellipse cx="0" cy="0" rx="46" ry="9" fill="#3b2a12"/>
-    <ellipse cx="0" cy="-1" rx="40" ry="6" fill="#2a1b0a"/>
+    <ellipse cx="0" cy="0" rx="46" ry="9" fill="#C9A05A"/>
+    <ellipse cx="0" cy="-1" rx="40" ry="6" fill="#B88E48"/>
     <path d="M-6,-2 L-2,-74 L2,-74 L6,-2 Z" fill="#6b3b1d"/>
     <circle cx="0" cy="-75" r="2.4" fill="#ff7a2a"/>
     <g class="fumaca" filter="url(#fumaca)" opacity="0.5">
@@ -150,7 +126,7 @@
   <!-- Velas (fundo à esquerda e à direita) -->
   <g class="velas">
     <g transform="translate(300,350)">
-      <ellipse cx="0" cy="6" rx="40" ry="10" fill="#000" opacity="0.55" filter="url(#desfoqueLeve)"/>
+      <ellipse cx="0" cy="6" rx="40" ry="10" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
       <rect x="-26" y="-150" width="52" height="156" rx="6" fill="url(#cera)"/>
       <ellipse cx="0" cy="-150" rx="26" ry="7" fill="#f6ecd2"/>
       <path d="M-26,-150 q4,24 0,40 q-3,10 2,22" stroke="#efe2c0" stroke-width="5" fill="none"/>
@@ -159,7 +135,7 @@
       <circle cx="0" cy="-175" r="90" fill="url(#halo)"/>
     </g>
     <g transform="translate(395,372)">
-      <ellipse cx="0" cy="5" rx="30" ry="8" fill="#000" opacity="0.55" filter="url(#desfoqueLeve)"/>
+      <ellipse cx="0" cy="5" rx="30" ry="8" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
       <rect x="-19" y="-92" width="38" height="98" rx="5" fill="url(#cera)"/>
       <ellipse cx="0" cy="-92" rx="19" ry="5" fill="#f6ecd2"/>
       <line x1="0" y1="-92" x2="0" y2="-101" stroke="#2b1a0e" stroke-width="2"/>
@@ -167,7 +143,7 @@
       <circle cx="0" cy="-112" r="70" fill="url(#halo)"/>
     </g>
     <g transform="translate(1340,384)">
-      <ellipse cx="0" cy="5" rx="32" ry="8" fill="#000" opacity="0.55" filter="url(#desfoqueLeve)"/>
+      <ellipse cx="0" cy="5" rx="32" ry="8" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
       <rect x="-21" y="-118" width="42" height="124" rx="5" fill="url(#cera)"/>
       <ellipse cx="0" cy="-118" rx="21" ry="5.5" fill="#f6ecd2"/>
       <path d="M21,-118 q-3,20 1,36" stroke="#efe2c0" stroke-width="4" fill="none"/>
@@ -177,31 +153,43 @@
     </g>
   </g>
 
+  
+  <!-- Vaso de flores (luz do dia) -->
+  <g transform="translate(205,372)">
+    <ellipse cx="0" cy="8" rx="34" ry="8" fill="#8a5a30" opacity="0.18"/>
+    <path d="M-20,8 Q-26,-30 -14,-46 L14,-46 Q26,-30 20,8 Z" fill="#7FC8C0"/>
+    <path d="M-14,-46 L14,-46 L12,-40 L-12,-40 Z" fill="#5FB0A8"/>
+    <g stroke="#4E9B5E" stroke-width="3" fill="none"><path d="M0,-46 Q-8,-90 -26,-118"/><path d="M0,-46 Q4,-98 8,-132"/><path d="M0,-46 Q14,-84 32,-108"/><path d="M0,-46 Q-20,-70 -40,-86"/></g>
+    <g fill="#5DBB8A"><ellipse cx="-14" cy="-80" rx="12" ry="5" transform="rotate(-35 -14 -80)"/><ellipse cx="16" cy="-74" rx="12" ry="5" transform="rotate(30 16 -74)"/></g>
+    <g><circle cx="-26" cy="-122" r="14" fill="#EC4899"/><circle cx="-26" cy="-122" r="6" fill="#FFB629"/>
+       <circle cx="8" cy="-138" r="16" fill="#FF7959"/><circle cx="8" cy="-138" r="7" fill="#FFE08A"/>
+       <circle cx="34" cy="-112" r="13" fill="#A855F7"/><circle cx="34" cy="-112" r="5.5" fill="#FFE08A"/>
+       <circle cx="-42" cy="-90" r="11" fill="#FFB629"/><circle cx="-42" cy="-90" r="4.5" fill="#FF7959"/></g>
+  </g>
+  
   <!-- Cristais (frente à direita, sobre a madeira) -->
   <g transform="translate(1455,860)">
-    <ellipse cx="0" cy="18" rx="70" ry="14" fill="#000" opacity="0.6" filter="url(#desfoqueLeve)"/>
+    <ellipse cx="0" cy="18" rx="70" ry="14" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
     <path d="M-60,16 L-48,-30 L-30,-62 L-18,-20 L-6,-96 L10,-34 L24,-70 L36,-18 L54,-44 L62,16 Z" fill="url(#ametista)"/>
     <path d="M-6,-96 L10,-34 L-2,16 L-18,-20 Z" fill="#fff" opacity="0.18"/>
     <path d="M24,-70 L36,-18 L26,16 L14,-20 Z" fill="#fff" opacity="0.14"/>
-    <path d="M-60,16 L62,16 L54,22 L-54,22 Z" fill="#2a0d44"/>
+    <path d="M-60,16 L62,16 L54,22 L-54,22 Z" fill="#8A5CC0"/>
   </g>
   <g transform="translate(1330,945)">
-    <ellipse cx="0" cy="8" rx="30" ry="7" fill="#000" opacity="0.55" filter="url(#desfoqueLeve)"/>
+    <ellipse cx="0" cy="8" rx="30" ry="7" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
     <path d="M-16,8 L-10,-42 L0,-64 L10,-42 L16,8 Z" fill="url(#quartzo)"/>
     <path d="M0,-64 L10,-42 L4,8 L0,-40 Z" fill="#fff" opacity="0.5"/>
   </g>
   <g transform="translate(118,842)">
-    <ellipse cx="0" cy="62" rx="60" ry="13" fill="#000" opacity="0.6" filter="url(#desfoqueLeve)"/>
+    <ellipse cx="0" cy="62" rx="60" ry="13" fill="#8a5a30" opacity="0.18" filter="url(#desfoqueLeve)"/>
     <path d="M-40,62 L-30,30 L30,30 L40,62 Z" fill="url(#latao)"/>
-    <ellipse cx="0" cy="30" rx="30" ry="6" fill="#4a3210"/>
+    <ellipse cx="0" cy="30" rx="30" ry="6" fill="#C9A05A"/>
     <circle cx="0" cy="-8" r="46" fill="url(#bola)"/>
     <ellipse cx="-16" cy="-28" rx="12" ry="7" fill="#fff" opacity="0.7" transform="rotate(-30 -16 -28)"/>
     <ellipse cx="14" cy="18" rx="22" ry="6" fill="#ffb15c" opacity="0.25"/>
   </g>
 
   <!-- Vinheta e calor da luz -->
-  <radialGradient id="vinheta" cx="50%" cy="58%" r="72%">
-    <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/>
-  </radialGradient>
+  <radialGradient id="vinheta" cx="50%" cy="55%" r="75%"><stop offset="0.6" stop-color="#B07A45" stop-opacity="0"/><stop offset="1" stop-color="#B07A45" stop-opacity="0.16"/></radialGradient>
   <rect width="1600" height="1000" fill="url(#vinheta)"/>
 </svg>
