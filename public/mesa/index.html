@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Astrogilda — Mesa de Tarô</title>
+  <meta name="theme-color" content="#140910">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c1033'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23e8c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mesa.css">
+</head>
+<body>
+  <div id="palco" class="palco" aria-live="off">
+    <div id="cena" class="cena" aria-hidden="true"></div>
+    <div id="plano" class="plano">
+      <svg id="ornamentos" class="ornamentos" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+      <div id="baralho" class="baralho oculto" aria-hidden="true"><span class="baralho-topo"></span></div>
+      <div id="cartas" class="cartas"></div>
+    </div>
+    <div class="luz" aria-hidden="true"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="topo">
+    <div class="marca">Astrogilda<span>Tarô Itinerante</span></div>
+    <nav class="acoes-topo">
+      <a href="historico.html" class="btn-fantasma so-largo">Minhas consultas</a>
+      <button type="button" id="btnIdentificacao" class="btn-fantasma" disabled><span class="so-largo">Minha </span>identificação</button>
+      <button type="button" id="btnMesa" class="btn-fantasma" disabled>Mesa</button>
+      <button type="button" id="btnLeitura" class="btn-fantasma" disabled>Leitura</button>
+    </nav>
+  </header>
+
+  <!-- Fala da Astrogilda -->
+  <section id="fala" class="fala oculto" aria-live="polite">
+    <p id="falaTexto" class="fala-texto"></p>
+    <div id="falaAcoes" class="fala-acoes"></div>
+    <div id="contador" class="contador"></div>
+  </section>
+
+  <!-- Identificação do consulente -->
+  <div id="modalIdentificacao" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloId">
+    <form id="formIdentificacao" class="cartao-modal" novalidate>
+      <h1 id="tituloId">Antes de abrir as cartas</h1>
+      <p class="sub">A Astrogilda usa apenas o seu nome completo de nascimento e a sua data de nascimento.</p>
+      <label>Nome completo de nascimento
+        <input id="campoNome" name="nome" autocomplete="name" required maxlength="150" placeholder="Como está na certidão">
+      </label>
+      <label>Data de nascimento
+        <input id="campoData" name="dataNascimento" inputmode="numeric" required maxlength="10" placeholder="DD/MM/AAAA">
+      </label>
+      <label id="rotuloMesa">Tipo de consulta
+        <select id="campoMesa" name="mesa"></select>
+      </label>
+      <ul id="errosId" class="erros" aria-live="assertive"></ul>
+      <button type="submit" class="btn-ouro">Sentar-me à mesa</button>
+      <p class="privacidade">Seus dados servem só para os cálculos desta consulta e não influenciam o sorteio das cartas.</p>
+    </form>
+  </div>
+
+  <!-- Banhos personalizados (Módulo 06): restrições para segurança -->
+  <div id="modalBanhos" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloBanhos">
+    <form id="formBanhos" class="cartao-modal" novalidate>
+      <button type="button" class="btn-fechar" data-fechar="modalBanhos" aria-label="Fechar">×</button>
+      <h2 id="tituloBanhos">Seu ritual personalizado da virada</h2>
+      <p class="sub">A Astrogilda vai escolher dois banhos de ervas para você, a partir das suas cartas e dos seus números. Para escolher com segurança, marque o que se aplica a você. Essas respostas não ficam guardadas.</p>
+      <fieldset class="restricoes">
+        <legend>Tenho alergia ou sensibilidade a:</legend>
+        <label><input type="checkbox" name="familia" value="asteraceae"> Camomila, calêndula, girassol ou margaridas</label>
+        <label><input type="checkbox" name="familia" value="lamiaceae"> Alecrim, lavanda, manjericão, hortelã ou erva-cidreira</label>
+        <label><input type="checkbox" name="familia" value="rosaceae"> Rosas</label>
+        <label><input type="checkbox" name="familia" value="lauraceae"> Louro</label>
+        <label><input type="checkbox" name="familia" value="poaceae"> Capim-limão</label>
+        <label><input type="checkbox" name="familia" value="malvaceae"> Malva</label>
+      </fieldset>
+      <fieldset class="restricoes">
+        <legend>Também:</legend>
+        <label><input type="checkbox" name="peleSensivel"> Tenho pele sensível</label>
+        <label><input type="checkbox" name="gestacaoOuAmamentacao"> Estou grávida ou amamentando</label>
+        <label><input type="checkbox" name="peleLesionadaOuDermatite"> Estou com dermatite, feridas ou irritação na pele</label>
+        <label><input type="checkbox" name="semContatoComPele"> Prefiro um ritual sem contato com a pele</label>
+      </fieldset>
+      <ul id="errosBanhos" class="erros" aria-live="assertive"></ul>
+      <button type="submit" class="btn-ouro">Preparar meus banhos</button>
+      <p class="privacidade">Os banhos são rituais simbólicos e opcionais. Não são tratamento e não garantem resultados.</p>
+    </form>
+  </div>
+
+  <!-- Painel da leitura -->
+  <aside id="painelLeitura" class="painel oculto" aria-label="Sua leitura">
+    <div class="painel-cabeca">
+      <h2>Sua leitura</h2>
+      <button type="button" class="btn-fechar" data-fechar="painelLeitura" aria-label="Voltar à mesa">×</button>
+    </div>
+    <div id="leituraConteudo" class="painel-corpo"></div>
+  </aside>
+
+  <!-- Identificação (consulta) -->
+  <div id="modalPerfil" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloPerfil">
+    <div class="cartao-modal">
+      <button type="button" class="btn-fechar" data-fechar="modalPerfil" aria-label="Fechar">×</button>
+      <h2 id="tituloPerfil">Sua identificação</h2>
+      <div id="perfilConteudo"></div>
+    </div>
+  </div>
+
+  <!-- Carta ampliada -->
+  <div id="modalCarta" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloCarta">
+    <div class="cartao-modal carta-ampliada">
+      <button type="button" class="btn-fechar" data-fechar="modalCarta" aria-label="Fechar">×</button>
+      <figure class="figura-carta"><img id="imgAmpliada" alt=""></figure>
+      <div class="texto-carta">
+        <p id="posicaoAmpliada" class="sobretitulo"></p>
+        <h2 id="tituloCarta"></h2>
+        <p id="orientacaoAmpliada" class="orientacao"></p>
+        <div id="fichaAmpliada"></div>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="sem-js">Ative o JavaScript para sentar-se à mesa da Astrogilda.</p></noscript>
+  <script src="cenario/cenario.js"></script>
+  <script src="mesa.js"></script>
+</body>
+</html>
