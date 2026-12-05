@@ -1,0 +1,548 @@
+{
+ "maior-00-louco": {
+  "arquivo": "maior-00-louco.jpg",
+  "origem": "m00.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "acd6cde9a6c3a677a80a095f7fb7d2c5ce22ab9cbb49ebed870e686b36499d57"
+ },
+ "maior-01-mago": {
+  "arquivo": "maior-01-mago.jpg",
+  "origem": "m01.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "2c2d9eb4edd786527d1cb306822d1c1308f03030e9afef8f741003e6ffd31413"
+ },
+ "maior-02-sacerdotisa": {
+  "arquivo": "maior-02-sacerdotisa.jpg",
+  "origem": "m02.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "5e93584727207f3e57195dbcf10210ac29ba939081894396aa81b473b6aad50f"
+ },
+ "maior-03-imperatriz": {
+  "arquivo": "maior-03-imperatriz.jpg",
+  "origem": "m03.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "274ce12e649b6160b25dbe38a8408ba0bbaf296a94acd1c7f9d545680475445e"
+ },
+ "maior-04-imperador": {
+  "arquivo": "maior-04-imperador.jpg",
+  "origem": "m04.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "7fe7e28737c818db15e490451a39e6c5eeb193863d11a594a68463431d66b5a5"
+ },
+ "maior-05-hierofante": {
+  "arquivo": "maior-05-hierofante.jpg",
+  "origem": "m05.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "05de8f91e6039dcb5a6ff8bcc9d0b4e7df41d68583bc034971d977bf6ee3c9df"
+ },
+ "maior-06-enamorados": {
+  "arquivo": "maior-06-enamorados.jpg",
+  "origem": "m06.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "8a9d0cf88c689c6d40092e0f393ec7f1b7489152835cc9b018ef558940b5b016"
+ },
+ "maior-07-carro": {
+  "arquivo": "maior-07-carro.jpg",
+  "origem": "m07.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c04913d54166fdc00e3b2b2a2b4e958db7b19889a9500ea8f94db992ceae2fd5"
+ },
+ "maior-08-forca": {
+  "arquivo": "maior-08-forca.jpg",
+  "origem": "m08.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "1eb2262ea86c78156fc5a2bd807e479ef170625d588fc0953e0628c801d69c7a"
+ },
+ "maior-09-eremita": {
+  "arquivo": "maior-09-eremita.jpg",
+  "origem": "m09.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "91a17e798b9c28671cb8be4e2e24b895e4e903dd3ccae8eb659c04e086846378"
+ },
+ "maior-10-roda": {
+  "arquivo": "maior-10-roda.jpg",
+  "origem": "m10.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "26644fd4723b83600abda6f5772bfa9d6abf15f674d6a4b9b5e53bdf3b7a7935"
+ },
+ "maior-11-justica": {
+  "arquivo": "maior-11-justica.jpg",
+  "origem": "m11.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "8cd2203d6ad54cab0b81ff8ea6ed5992790485ad43f77fc9c43c8946c778d519"
+ },
+ "maior-12-enforcado": {
+  "arquivo": "maior-12-enforcado.jpg",
+  "origem": "m12.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c91239b03e7b23a9aa85bcabcccc1f535c249d180a5857e52abd23b8c4746e5e"
+ },
+ "maior-13-morte": {
+  "arquivo": "maior-13-morte.jpg",
+  "origem": "m13.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "26bb587fc2e3755ac0ed0e68b764f69d078d8e76e0478150821ab23901615103"
+ },
+ "maior-14-temperanca": {
+  "arquivo": "maior-14-temperanca.jpg",
+  "origem": "m14.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "3fa18c07a96a239dd25605df32cb8821474428be8ef6403b2e7a9415b90308c5"
+ },
+ "maior-15-diabo": {
+  "arquivo": "maior-15-diabo.jpg",
+  "origem": "m15.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "033284e0883020c12d80b8455e161a86e863ce1f275db7c81269df8355bd283f"
+ },
+ "maior-16-torre": {
+  "arquivo": "maior-16-torre.jpg",
+  "origem": "m16.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "90a1b0fe9fd395b1ed328feafa1c6976222afcab1dbfbd6927ca1008bd5144c7"
+ },
+ "maior-17-estrela": {
+  "arquivo": "maior-17-estrela.jpg",
+  "origem": "m17.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "62097084c0134d2fb077f5433029150653c3bbb1c01485d51a32ce85a0ef6f61"
+ },
+ "maior-18-lua": {
+  "arquivo": "maior-18-lua.jpg",
+  "origem": "m18.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "4e396797336a37c2f4e81ac09b4970652a0dc8865a4b7d64d2805850e5b494bb"
+ },
+ "maior-19-sol": {
+  "arquivo": "maior-19-sol.jpg",
+  "origem": "m19.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "1e2713f937bf3715a159cb3337dec26e926072bd116ac485703d6a21a9412600"
+ },
+ "maior-20-julgamento": {
+  "arquivo": "maior-20-julgamento.jpg",
+  "origem": "m20.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "5458a450fb9270ec8119f367677e41e05fd764745c572a5c1f1af7c3348b6be2"
+ },
+ "maior-21-mundo": {
+  "arquivo": "maior-21-mundo.jpg",
+  "origem": "m21.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "2eb3981c72427a7464f68ff308520364bd998427b90046adfe0e3fa6505326b0"
+ },
+ "copas-01-as": {
+  "arquivo": "copas-01-as.jpg",
+  "origem": "c01.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c4e190c2accd24b82d65a134609634351d58d005c6c99eac06acf1771bfa84ac"
+ },
+ "copas-02-dois": {
+  "arquivo": "copas-02-dois.jpg",
+  "origem": "c02.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e2404e4499cddbbadada9615c51f218fe229024b5572e749cb420e2f0b7b8020"
+ },
+ "copas-03-tres": {
+  "arquivo": "copas-03-tres.jpg",
+  "origem": "c03.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "2c3a38238379af89d258a437f9d8b22c627e058433c1d6159144c1946d3c85df"
+ },
+ "copas-04-quatro": {
+  "arquivo": "copas-04-quatro.jpg",
+  "origem": "c04.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "4abaac1023b45ae3f6106d2112ba44ee3ff957ee4747b5de81424f3bcd7d2eb7"
+ },
+ "copas-05-cinco": {
+  "arquivo": "copas-05-cinco.jpg",
+  "origem": "c05.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "720be1ddce5c6e57f52b61119d206d6da82bc234349c7d8ba45861821846ece6"
+ },
+ "copas-06-seis": {
+  "arquivo": "copas-06-seis.jpg",
+  "origem": "c06.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ba8497c21b93e58a47e6e59aa257b0d64c33c1a1b61e6f3663598de2d0b19a17"
+ },
+ "copas-07-sete": {
+  "arquivo": "copas-07-sete.jpg",
+  "origem": "c07.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "58cac973ccec7470d029e03c55014263ab75b212a369cbb78e0a8a58c3ccaafe"
+ },
+ "copas-08-oito": {
+  "arquivo": "copas-08-oito.jpg",
+  "origem": "c08.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "4b3e3f60cde0f699a01c37eb8e84398c9a80d13163588c0c3e114cbfe9e5d832"
+ },
+ "copas-09-nove": {
+  "arquivo": "copas-09-nove.jpg",
+  "origem": "c09.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "5506befa23641a6c2546010b78e97a274189e6d2acfa04ebe4f0f32fd1add841"
+ },
+ "copas-10-dez": {
+  "arquivo": "copas-10-dez.jpg",
+  "origem": "c10.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "30cf7c2e0e584c7a90faea77d8e92b0eefe18da095bd720600a4a4b092bd1021"
+ },
+ "copas-11-valete": {
+  "arquivo": "copas-11-valete.jpg",
+  "origem": "c11.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ea2d1adafb5bad0b6d2eb35f1c417878c49082d136482e9175a83b20d51ee8a3"
+ },
+ "copas-12-cavaleiro": {
+  "arquivo": "copas-12-cavaleiro.jpg",
+  "origem": "c12.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "63da66fbdf2e56cb584f32d1b5bc5cbe45fd9ff32cfe53b9d2117587504df336"
+ },
+ "copas-13-rainha": {
+  "arquivo": "copas-13-rainha.jpg",
+  "origem": "c13.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "7334096161408848a9ad797cdc8f8be98d2305effb3c3b590a4ea8e798dc3203"
+ },
+ "copas-14-rei": {
+  "arquivo": "copas-14-rei.jpg",
+  "origem": "c14.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "17da5af0355bf9a218dabb38e41498a95b473d0bd79ecdca9b5cda42f45cf750"
+ },
+ "ouros-01-as": {
+  "arquivo": "ouros-01-as.jpg",
+  "origem": "p01.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "8a457458e7e14846520c833140eac2df9faae4bd642bf9b5735558338ca0b0f0"
+ },
+ "ouros-02-dois": {
+  "arquivo": "ouros-02-dois.jpg",
+  "origem": "p02.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "2b1c9e780b4597fc93280c9844ae410f3c07d5e7d3a34cbe238aa91b03dde65e"
+ },
+ "ouros-03-tres": {
+  "arquivo": "ouros-03-tres.jpg",
+  "origem": "p03.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "6e4acf69a32df553c7ed9b36eb6d3b6949e90e32bf2c83dc09de6faa0be3fdb5"
+ },
+ "ouros-04-quatro": {
+  "arquivo": "ouros-04-quatro.jpg",
+  "origem": "p04.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "58175b4ee8a0d9722e6399c373619ec10999782bdbfc9d5d9048a5705af113e0"
+ },
+ "ouros-05-cinco": {
+  "arquivo": "ouros-05-cinco.jpg",
+  "origem": "p05.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "b8c84724155770c490fcd46b693b2d2efa4bd31881d2146908e13268b3642673"
+ },
+ "ouros-06-seis": {
+  "arquivo": "ouros-06-seis.jpg",
+  "origem": "p06.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "b2c5f36e00e354eb983cfe0c1094408ecc07a04fbfcc030c1299b47b1fa69852"
+ },
+ "ouros-07-sete": {
+  "arquivo": "ouros-07-sete.jpg",
+  "origem": "p07.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "f58b4b24b32b6cbd38da44bac30cfe04a9fd8214b4b1efb884fd933fd529172f"
+ },
+ "ouros-08-oito": {
+  "arquivo": "ouros-08-oito.jpg",
+  "origem": "p08.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c7d497cb3eef9b4a8db3da7830aefac5811c124b8e19ace2198eb7b28595897a"
+ },
+ "ouros-09-nove": {
+  "arquivo": "ouros-09-nove.jpg",
+  "origem": "p09.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "334ad615af0735e87d6cf755a2e0ac7ebeca524d2bc7a57c6140d19c20b30cb3"
+ },
+ "ouros-10-dez": {
+  "arquivo": "ouros-10-dez.jpg",
+  "origem": "p10.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "13af0ed38e98ecf9480021188216951f1409b7938ba7bf54a0a0ddd445654b0f"
+ },
+ "ouros-11-valete": {
+  "arquivo": "ouros-11-valete.jpg",
+  "origem": "p11.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "8a74e47bb81fd54f4e2637a912f08d88aaf1b14603244a64c931634e4baac77e"
+ },
+ "ouros-12-cavaleiro": {
+  "arquivo": "ouros-12-cavaleiro.jpg",
+  "origem": "p12.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "4f2b273b56b50d553ec0e7f852cdb6804cecaee44638b4ff6e95c4411a1c589b"
+ },
+ "ouros-13-rainha": {
+  "arquivo": "ouros-13-rainha.jpg",
+  "origem": "p13.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e6c7cfcc0327720055b27b7e259f54711c526b36d00d7948bfc0aaf2d6468e56"
+ },
+ "ouros-14-rei": {
+  "arquivo": "ouros-14-rei.jpg",
+  "origem": "p14.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ef0040302795596cb7707fc26385575ab0a417b9a3efd36ac14521972b9e4567"
+ },
+ "espadas-01-as": {
+  "arquivo": "espadas-01-as.jpg",
+  "origem": "s01.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "2c8d87332d6bd5f51e04c3bfccb172027eba99eaa2f9dd1008ae951e66754a73"
+ },
+ "espadas-02-dois": {
+  "arquivo": "espadas-02-dois.jpg",
+  "origem": "s02.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "bdebb951d01c6f4e1f68b7f077b946102668fd898340973d0c995946942e267c"
+ },
+ "espadas-03-tres": {
+  "arquivo": "espadas-03-tres.jpg",
+  "origem": "s03.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "adaeba4edd9320d72f76ef8a68c739c7a8f9c3bc7c59f16b0d1a94e29893248d"
+ },
+ "espadas-04-quatro": {
+  "arquivo": "espadas-04-quatro.jpg",
+  "origem": "s04.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "95efa4ca61d3fac720aa83a6f8d38a6807296fd9771b222fb8a2dff48f384c11"
+ },
+ "espadas-05-cinco": {
+  "arquivo": "espadas-05-cinco.jpg",
+  "origem": "s05.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c550b458f71a869ef113f02d04dace8f3be16f0bff87ec45524bcaeb5303ac28"
+ },
+ "espadas-06-seis": {
+  "arquivo": "espadas-06-seis.jpg",
+  "origem": "s06.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c610416104d00f64e8a3a0d4fce79098b0c63c640c3a0a01f08b0b01c2322025"
+ },
+ "espadas-07-sete": {
+  "arquivo": "espadas-07-sete.jpg",
+  "origem": "s07.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "b4790f038cde730bf94ed19158fc7cba721e4c7cf86041c37a4b28b553ef2366"
+ },
+ "espadas-08-oito": {
+  "arquivo": "espadas-08-oito.jpg",
+  "origem": "s08.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "7560aef50f8c233eaf75c19542bbf094a5ef7dba52de2d5eec02b12c9eb6e9fa"
+ },
+ "espadas-09-nove": {
+  "arquivo": "espadas-09-nove.jpg",
+  "origem": "s09.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "c2b9691569c8ec274c49993c862b0a60c283fcac89a3d2cacb9de8a00c61b7c3"
+ },
+ "espadas-10-dez": {
+  "arquivo": "espadas-10-dez.jpg",
+  "origem": "s10.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e61ac13375cc6b052424658706cce987dd7f518a1c991f80e41f01db3854480c"
+ },
+ "espadas-11-valete": {
+  "arquivo": "espadas-11-valete.jpg",
+  "origem": "s11.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "26c97f324d365cddf8e5b9addeee9e06b7344d21ea23d0da64a40ef11a1844ab"
+ },
+ "espadas-12-cavaleiro": {
+  "arquivo": "espadas-12-cavaleiro.jpg",
+  "origem": "s12.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "4f71487e4e85214a987b1fe05d94d7fbd9d1dd3fb6031e67330ddbee30dc93f6"
+ },
+ "espadas-13-rainha": {
+  "arquivo": "espadas-13-rainha.jpg",
+  "origem": "s13.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e373c6d343ceb75d88bf2a634ce435afd9d8d8d3633f931f1525c90508d6d598"
+ },
+ "espadas-14-rei": {
+  "arquivo": "espadas-14-rei.jpg",
+  "origem": "s14.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "faa63a48dfc2749f74cb62df51021c86a858be507365738adbfe623e4c4db103"
+ },
+ "paus-01-as": {
+  "arquivo": "paus-01-as.jpg",
+  "origem": "w01.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e247457f02b0963b7daae3ae8bd5965483a846e641a9fd24849e9bb04f84b71b"
+ },
+ "paus-02-dois": {
+  "arquivo": "paus-02-dois.jpg",
+  "origem": "w02.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "fca26e79537b58e39d788bcecb050ea8ba54b03a3387b569267c1d920de15eb2"
+ },
+ "paus-03-tres": {
+  "arquivo": "paus-03-tres.jpg",
+  "origem": "w03.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "cb3241d14f6a41e7673bdc6ed2bcf9327eb020427d6f289e541557f3bd058234"
+ },
+ "paus-04-quatro": {
+  "arquivo": "paus-04-quatro.jpg",
+  "origem": "w04.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "f00b4a8d4b1bb3dbfb8cdfaef0daba4829d94494e196c9b7d89fe5ef2d977db1"
+ },
+ "paus-05-cinco": {
+  "arquivo": "paus-05-cinco.jpg",
+  "origem": "w05.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "759a963928fbddee048154e0c4583a55f5938839fb1a5db62f687ecf0794df10"
+ },
+ "paus-06-seis": {
+  "arquivo": "paus-06-seis.jpg",
+  "origem": "w06.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ad021e4381d31fe5c1966c39091755e0f898ee77cd4a0ec455d06d41c5ace619"
+ },
+ "paus-07-sete": {
+  "arquivo": "paus-07-sete.jpg",
+  "origem": "w07.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ccd270cfc438eb91131a63c77bfa1ee6d33a2286e322e48c69bd8b869ffc974b"
+ },
+ "paus-08-oito": {
+  "arquivo": "paus-08-oito.jpg",
+  "origem": "w08.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "f7a863c64ebeda515a016911b6b6303158b16f5b3ddde11516611d9661492c92"
+ },
+ "paus-09-nove": {
+  "arquivo": "paus-09-nove.jpg",
+  "origem": "w09.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "447878e9509825aa77899cf7d234aa61a83a4008475f22752fc220a2f9752d77"
+ },
+ "paus-10-dez": {
+  "arquivo": "paus-10-dez.jpg",
+  "origem": "w10.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "5393c9f6c0ae1890dd5c687360c5806833d017c23b7a6f2fb1a737b2e736e371"
+ },
+ "paus-11-valete": {
+  "arquivo": "paus-11-valete.jpg",
+  "origem": "w11.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "ef5961dd0b287a8b99e87cf385a1c83b5a46203169017ee9f40259669b261316"
+ },
+ "paus-12-cavaleiro": {
+  "arquivo": "paus-12-cavaleiro.jpg",
+  "origem": "w12.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "e140c3b6f33c87e53a70143288607bd54cfb9d90226dd5b896d4a68f7d9d7c26"
+ },
+ "paus-13-rainha": {
+  "arquivo": "paus-13-rainha.jpg",
+  "origem": "w13.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "03bbdd07ea503ca58e985895ed778213396a908982aac59a9ee8e9881316aa03"
+ },
+ "paus-14-rei": {
+  "arquivo": "paus-14-rei.jpg",
+  "origem": "w14.jpg",
+  "largura": 350,
+  "altura": 600,
+  "sha256": "8eae3ce9e0926de12e1fb0a123dd1955afacfc066e9dc4ed7622edbe0587b76d"
+ }
+}
