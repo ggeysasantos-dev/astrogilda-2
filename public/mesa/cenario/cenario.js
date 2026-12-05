@@ -12,7 +12,7 @@
  */
 window.ASTROGILDA_CENARIO = {
   paisagem: {
-    imagem: 'cenario/mesa-paisagem.svg',
+    imagem: 'cenario/mesa-paisagem.svg?v=20261205b',
     largura: 1600,
     altura: 1000,
     toalha: [[338, 393], [1262, 393], [1394, 884], [206, 884]],
@@ -21,7 +21,7 @@ window.ASTROGILDA_CENARIO = {
     luz: { x: 0.22, y: 0.18 }, // de onde vem a luz principal (fração da cena), para orientar sombras
   },
   retrato: {
-    imagem: 'cenario/mesa-retrato.svg',
+    imagem: 'cenario/mesa-retrato.svg?v=20261205b',
     largura: 900,
     altura: 1500,
     toalha: [[122, 624], [778, 624], [834, 1070], [66, 1070]],

@@ -102,7 +102,15 @@ function criarRotasTarot(opcoes = {}) {
   // Módulo 07 → Módulo 05: o relatório lê as cores guardadas (e nunca as altera)
   complementos.registrar('cores', ({ tiragem }) => cores.paraCliente(cores.carregar(tiragem.id)));
 
-  router.use('/mesa', express.static(PASTA_PUBLICA, { maxAge: '7d', index: 'index.html' }));
+  // Páginas, estilos, scripts e cenários: o navegador sempre confere se há versão nova
+  // (assim uma atualização aparece na hora). As imagens das cartas não mudam: ficam guardadas por 7 dias.
+  router.use('/mesa', express.static(PASTA_PUBLICA, {
+    index: 'index.html',
+    setHeaders(res, arquivo) {
+      if (/[\\/]baralho[\\/]/.test(arquivo)) res.setHeader('Cache-Control', 'public, max-age=604800');
+      else res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
 
   const responderErro = (res, e, status = 400) => res.status(status).json({ ok: false, erro: e.message || String(e) });
 
