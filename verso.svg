@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 600" width="350" height="600">
+  <!-- Verso original Astrogilda — simétrico em 180° para não revelar a orientação da carta fechada -->
+  <defs>
+    <radialGradient id="fundo" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#4a1f4f"/>
+      <stop offset="0.6" stop-color="#2c1033"/>
+      <stop offset="1" stop-color="#170819"/>
+    </radialGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d98b"/>
+      <stop offset="0.5" stop-color="#c99a3b"/>
+      <stop offset="1" stop-color="#f0d27a"/>
+    </linearGradient>
+    <pattern id="estrelas" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="8" r="0.9" fill="#e8c77a" opacity="0.55"/>
+      <circle cx="30" cy="22" r="0.7" fill="#e8c77a" opacity="0.4"/>
+      <circle cx="18" cy="38" r="0.6" fill="#e8c77a" opacity="0.45"/>
+      <circle cx="40" cy="4" r="0.5" fill="#e8c77a" opacity="0.35"/>
+    </pattern>
+    <g id="raio"><path d="M0,-58 L4,-30 L0,-24 L-4,-30 Z" fill="url(#ouro)"/></g>
+    <g id="cantoneira">
+      <path d="M22,22 h46 M22,22 v46" stroke="url(#ouro)" stroke-width="2" fill="none"/>
+      <circle cx="22" cy="22" r="5" fill="none" stroke="url(#ouro)" stroke-width="1.6"/>
+      <path d="M34,34 l10,0 l-10,10 z" fill="url(#ouro)" opacity="0.8"/>
+    </g>
+    <g id="lua">
+      <path d="M0,-16 A16,16 0 1,0 0,16 A21,21 0 0,1 0,-16 Z" transform="rotate(-90)" fill="url(#ouro)"/>
+    </g>
+  </defs>
+
+  <rect width="350" height="600" rx="18" fill="#efe4c8"/>
+  <rect x="9" y="9" width="332" height="582" rx="12" fill="url(#fundo)"/>
+  <rect x="9" y="9" width="332" height="582" rx="12" fill="url(#estrelas)"/>
+  <rect x="17" y="17" width="316" height="566" rx="9" fill="none" stroke="url(#ouro)" stroke-width="2"/>
+  <rect x="25" y="25" width="300" height="550" rx="6" fill="none" stroke="url(#ouro)" stroke-width="0.8" opacity="0.7"/>
+
+  <use href="#cantoneira"/>
+  <use href="#cantoneira" transform="translate(350,0) scale(-1,1)"/>
+  <use href="#cantoneira" transform="translate(0,600) scale(1,-1)"/>
+  <use href="#cantoneira" transform="translate(350,600) scale(-1,-1)"/>
+
+  <!-- Eixo vertical: luas espelhadas -->
+  <use href="#lua" transform="translate(175,112)"/>
+  <use href="#lua" transform="translate(175,488) rotate(180)"/>
+  <circle cx="175" cy="150" r="2" fill="url(#ouro)"/>
+  <circle cx="175" cy="450" r="2" fill="url(#ouro)"/>
+
+  <!-- Sol central -->
+  <g transform="translate(175,300)">
+    <circle r="96" fill="none" stroke="url(#ouro)" stroke-width="1" opacity="0.6"/>
+    <circle r="88" fill="none" stroke="url(#ouro)" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.8"/>
+    <g>
+      <use href="#raio" transform="rotate(0)"/><use href="#raio" transform="rotate(30)"/>
+      <use href="#raio" transform="rotate(60)"/><use href="#raio" transform="rotate(90)"/>
+      <use href="#raio" transform="rotate(120)"/><use href="#raio" transform="rotate(150)"/>
+      <use href="#raio" transform="rotate(180)"/><use href="#raio" transform="rotate(210)"/>
+      <use href="#raio" transform="rotate(240)"/><use href="#raio" transform="rotate(270)"/>
+      <use href="#raio" transform="rotate(300)"/><use href="#raio" transform="rotate(330)"/>
+    </g>
+    <circle r="22" fill="#2c1033" stroke="url(#ouro)" stroke-width="2.4"/>
+    <path d="M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z" fill="url(#ouro)"/><path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="url(#ouro)" transform="rotate(45)" opacity="0.8"/>
+    <circle r="66" fill="none" stroke="url(#ouro)" stroke-width="0.8" opacity="0.5"/>
+    <!-- 8 estrelas em órbita (simétricas) -->
+    <g fill="url(#ouro)">
+      <circle cx="0" cy="-74" r="2.2"/><circle cx="0" cy="74" r="2.2"/>
+      <circle cx="74" cy="0" r="2.2"/><circle cx="-74" cy="0" r="2.2"/>
+      <circle cx="52" cy="52" r="1.5"/><circle cx="-52" cy="-52" r="1.5"/>
+      <circle cx="52" cy="-52" r="1.5"/><circle cx="-52" cy="52" r="1.5"/>
+    </g>
+  </g>
+
+  <!-- Monograma A (espelhado em cima e embaixo para manter a simetria) -->
+  <g font-family="Marcellus, 'Cormorant Garamond', serif" font-size="15" fill="#e8c77a" text-anchor="middle" letter-spacing="5">
+    <text x="175" y="56">ASTROGILDA</text>
+    <text x="175" y="56" transform="rotate(180 175 300)">ASTROGILDA</text>
+  </g>
+</svg>
