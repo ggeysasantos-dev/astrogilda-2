@@ -562,7 +562,7 @@
         return '<h3 class="titulo-secao">As seis respostas</h3>' + it.leituras.map(function (l, i) {
           return '<section class="bloco-leitura bloco-pergunta"><p class="sobretitulo">' + (i + 1) + ' · ' + esc(l.rotulo) + '</p><h3>' + esc(l.pergunta) + '</h3>' +
             '<p class="carta-nome"><button type="button" data-ampliar="' + esc(l.posicaoId) + '">' + nomeComOri(l) + '</button>' +
-            (l.invertida && l.modoInvertida ? ' <span class="tipo-relacao">' + esc(l.modoInvertida) + '</span>' : '') + '</p>' + paragrafo(l.texto) + '</section>';
+            '</p>' + paragrafo(l.texto) + '</section>';
         }).join('');
       },
       alquimia: function () {

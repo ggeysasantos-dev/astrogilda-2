@@ -347,7 +347,7 @@ function respostaPergunta(D, dados, leitura, indice) {
     const ySelo = yNome + 22;
     let x = xTexto;
     x += selo(d, D, leitura.invertida ? 'Posição invertida' : 'Posição normal', x, ySelo, leitura.invertida ? C.turquesa : C.violeta) + 6;
-    if (leitura.invertida && leitura.modoInvertida) selo(d, D, leitura.modoInvertida, x, ySelo, C.turquesa);
+    // o tipo técnico da inversão (ex.: "interiorização") não aparece para o consulente: o texto já diz o recado
     return hCab + 8;
   }, 'cabecalho-pergunta');
   D.paragrafo(leitura.texto, { depois: 10 });

@@ -103,6 +103,8 @@ function verificarConsulta(entrada, dossie, contextoNumerologico) {
     if (!c) return;
     const texto = String(l.texto || '');
     if (texto.length < ent.leituraMin * 0.85) erros.push(`resposta rasa em “${c.rotulo}” (${texto.length} caracteres)`);
+    // formatos que não citam o nome das cartas (Portal de Ano Novo) dizem o recado; o nome fica ao lado da resposta
+    if (entrada.semNomeDeCartas) return;
     if (!mencionaCarta(texto, c.nome)) erros.push(`a resposta de “${c.rotulo}” não identifica a carta ${c.nome}`);
     const falaInvertida = /invertid/.test(sa(texto));
     if (c.invertida && !falaInvertida) erros.push(`${c.nome} saiu invertida em “${c.rotulo}”, mas a resposta não considera a inversão`);
@@ -152,7 +154,7 @@ function verificarConsulta(entrada, dossie, contextoNumerologico) {
   [...contagem.entries()].filter(([, s]) => s.size > 1).slice(0, 5).forEach(([f]) => erros.push(`frase repetida em partes diferentes: "${f.slice(0, 70)}…"`));
 
   // 8. Integração (avisos, e erro quando a mesa tem relações fortes e nenhuma é usada)
-  if (dossie.cartas.length >= 3) {
+  if (dossie.cartas.length >= 3 && !entrada.semNomeDeCartas) {
     const integradas = leituras.filter((l) => dossie.cartas.some((o) => o.posicaoId !== l.posicaoId && mencionaCarta(l.texto, o.nome))).length;
     const minimo = Math.min(dossie.combinacoes.relacoes.length, Math.ceil(dossie.cartas.length / 3));
     if (integradas < minimo) {
