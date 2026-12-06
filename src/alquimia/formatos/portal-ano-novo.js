@@ -387,13 +387,18 @@ function compor(dossie, x) {
   const semCarta = (t) => !x.cartas.some((o) => citaNome(t, o.nome));
   const ALTERNATIVOS = { aprendizados: ['desenvolvimentoPessoal', 'luz'], luz: ['aprendizados'], bloqueios: ['resistencias', 'sombra'], oportunidades: ['recomecos', 'luz'],
     desenvolvimentoPessoal: ['aprendizados', 'luz'], conselhos: ['desenvolvimentoPessoal', 'aprendizados'], advertencias: ['resistencias'], resistencias: ['bloqueios'],
-    recomecos: ['oportunidades'], normal: ['fundamental'], fundamental: ['normal'] };
+    recomecos: ['encerramentos', 'espiritualidade'], normal: ['fundamental'], fundamental: ['normal'],
+    carreira: ['trabalho'], trabalho: ['carreira'], dinheiro: ['trabalho'], relacionamentos: ['amor', 'familia'], espiritualidade: ['recomecos', 'encerramentos'],
+    encerramentos: ['recomecos', 'espiritualidade'], amor: ['relacionamentos'], familia: ['relacionamentos'] };
+  // recados que descrevem a figura da carta (taça, espada, ponte…) confundem quem não conhece tarô
+  const IMAGEM = /\b(taças?|cálices?|espadas?|bastões|bastão|moedas?|pentáculos?|trouxa|cachorro|cão|navios?|barcos?|ponte|trono|coroa|cajado|lanterna|leão|cavalo|correntes?|anjo|castelo|círculo)\b/i;
   /** Texto da ficha da carta, sem nome de carta dentro (se tiver, usa o campo seguinte). */
   const dito = (c, campo) => {
     const plano = SEM_IMAGEM[c.cartaId] || {};
     const opcoes = [campo, ...(ALTERNATIVOS[campo] || [])].map((k) => plano[k] || ficha(c)[k]).filter(Boolean);
     // sem dois-pontos dentro do recado (o texto já usa dois-pontos para apresentar o recado)
-    return min(sp(opcoes.find(semCarta) || 'seguir com calma e confiança')).replace(/:\s+/g, ', ');
+    const ok = (t) => semCarta(t) && !IMAGEM.test(t) && !/^".*"/.test(t);
+    return min(sp(opcoes.find(ok) || opcoes.find(semCarta) || 'seguir com calma e confiança')).replace(/:\s+/g, ', ');
   };
   /** O assunto da carta nesta tiragem: normal → o sentido principal; invertida → o primeiro sentido invertido. */
   const assunto = (c) => {
@@ -614,32 +619,59 @@ function compor(dossie, x) {
     L.novo.carga >= L.anterior.carga ? `${anoY} chega com mais fôlego do que ${anoX}` : `${anoY} é um ano de construir com calma, e cada passo conta`,
     `O seu ano pessoal ${x.apY} dá o tom: ${apAno(x.apY, 'tema', 1)}`,
   ]);
-  // combinações: o que a dupla traz, com os temas (não repete o recado inteiro de cada carta)
-  const PAR = {
-    reforco: [(a, b) => `${a} e ${b} falam a mesma língua: esse recado vem forte para você`, (a, b) => `${a} e ${b} apontam para o mesmo lado, e isso dá firmeza ao caminho`],
-    complementacao: [(a, b) => `${a} e ${b} se completam: uma coisa fortalece a outra`, (a, b) => `${a} ganha ainda mais sentido com ${b}`],
-    contradicao: [(a, b) => `${a} e ${b} puxam para lados diferentes; o segredo é dar espaço aos dois, cada um na sua hora`, (a, b) => `Entre ${a} e ${b} existe uma tensão boa, que pede equilíbrio e não escolha`],
-    espelhamento: [(a, b) => `${a} e ${b} se refletem: o mesmo recado aparece duas vezes, para você não esquecer`],
-    bloqueio: [(a, b) => `Cuidando de ${a}, ${b} flui melhor`],
-    transformacao: [(a, b) => `${a} se transforma em ${b}: o que você viveu vira base para o que vem`, (a, b) => `Aqui ${a} vira ${b}: é uma mudança de fase de verdade`],
-    progressao: [(a, b) => `${a} prepara o terreno para ${b}: é um passo de cada vez`],
-    resolucao: [(a, b) => `${b} mostra a saída para ${a}`],
-    transicao: [(a, b) => `É uma passagem: sai ${a}, entra ${b}`, (a, b) => `${a} fecha uma etapa para ${b} começar`],
-    ruptura: [(a, b) => `${a} encerra uma etapa para ${b} poder abrir`],
-    continuidade: [(a, b) => `${a} continua em ${b}: o caminho segue na mesma direção`, (a, b) => `De ${a} para ${b}, há um fio que não se rompe`],
-    'causa-consequencia': [(a, b) => `${a} leva a ${b}: uma coisa puxa a outra`],
+  // ---------- combinações: cada dupla responde a uma pergunta concreta, com informação nova ----------
+  // Usa campos da ficha que não aparecem nas respostas nem no resumo (pessoas, trabalho, dinheiro, recomeço, jeito de encerrar),
+  // para trazer contexto sem repetir. Carta invertida ganha um cuidado específico.
+  const cuidadoInv = (c) => {
+    if (!c.invertida) return null;
+    const t = (ficha(c).invertida || []).slice(1).find((f) => semCarta(f) && !IMAGEM.test(f));
+    return t ? `Só tenha um cuidado: ${min(sp(t))}` : null;
   };
-  const usoPar = {};
-  const pares = x.pares.map((p, i) => {
+  const cuidadosDitos = new Set(); // cada cuidado de carta invertida aparece uma vez só
+  const cuidado1 = (c) => { if (!c.invertida || cuidadosDitos.has(c.posicaoId)) return null; const t = cuidadoInv(c); if (t) cuidadosDitos.add(c.posicaoId); return t; };
+  const { licao: Lc, gratidao: Gr, desapego: De, oportunidades: Op, foco: Fo, conselho: Co } = P;
+  const COMBINA = {
+    'gratidao|licao': () => [
+      `Quem e o que te ajudou a aprender em ${anoX}? Olhando para as suas relações, as cartas mostram isto: ${dito(Gr, 'relacionamentos')}`,
+      'Reconheça quem esteve do seu lado nessa caminhada: vale agradecer pessoalmente, nem que seja com uma mensagem',
+      cuidado1(Gr)],
+    'desapego|licao': () => [
+      `Como fechar ${anoX} do jeito certo? O que você aprendeu é justamente o que torna mais fácil soltar`,
+      `E o jeito de encerrar que as cartas sugerem é este: ${dito(De, 'encerramentos')}. Um fechamento bem feito evita levar pendências para o ano novo`,
+      cuidado1(De)],
+    'desapego|oportunidades': () => [
+      `Aqui está a troca do ano: o que sai e o que entra no lugar. Quando você abre mão do que pesa, chega um recomeço: ${dito(Op, 'recomecos')}`,
+      'É como arrumar um armário: só cabe o novo quando o velho sai',
+      cuidado1(Op)],
+    'foco|oportunidades': () => [
+      dificil(Op) ? `Onde a oportunidade de ${anoY} pode render mais? No trabalho, primeiro algo se encerra para abrir espaço: ${dito(Op, 'carreira')}`
+        : `Onde a oportunidade de ${anoY} pode render mais? No trabalho, as cartas apontam para isto: ${dito(Op, 'carreira')}`,
+      `${dificil(Fo) ? 'No dinheiro, o ponto a organizar é este' : 'E no dinheiro'}: ${dito(Fo, 'dinheiro')}. Juntar a chance certa com a energia certa é o que faz o ano andar`,
+      cuidado1(Fo)],
+    'conselho|foco': () => [
+      `Como manter o foco o ano inteiro, sem se perder? ${dificil(Fo) ? 'No dia a dia, o que pede ajuste é isto' : 'No dia a dia, ele aparece assim'}: ${dito(Fo, 'trabalho')}`,
+      `E, por dentro, o conselho pede ${dito(Co, 'desenvolvimentoPessoal')}. Foco não é fazer tudo: é escolher bem onde pôr o seu tempo`,
+      cuidado1(Co)],
+    'licao|oportunidades': () => [
+      `O que você aprendeu em ${anoX} vira bagagem para ${anoY}. A lição prepara um recomeço: ${dito(Lc, 'recomecos')}`,
+      dificil(Op) ? `Nas relações, o novo ano pede uma limpeza: ${dito(Op, 'relacionamentos')}` : `E nas relações, o novo ano traz isto: ${dito(Op, 'relacionamentos')}`,
+      cuidado1(Lc)],
+    'foco|gratidao': () => [
+      `Você não começa ${anoY} do zero. O que você já tem a seu favor, no trabalho: ${dito(Gr, 'carreira')}`,
+      dificil(Fo) ? `Com as pessoas, o ponto de atenção é este: ${dito(Fo, 'relacionamentos')}` : `Use isso também com as pessoas, porque o foco do ano passa por elas: ${dito(Fo, 'relacionamentos')}`,
+      cuidado1(Gr)],
+    'conselho|desapego': () => [
+      `Como fazer essa mudança sem sofrer? Para soltar o que pesa, as cartas sugerem um caminho por dentro: ${dito(Co, 'espiritualidade')}`,
+      'Mudança feita com calma dura mais do que mudança feita na marra',
+      cuidado1(De)],
+  };
+  const pares = x.pares.map((p) => {
     const a = P[p.a]; const b = P[p.b];
     const tipo = p.relacao ? p.relacao.tipo : tipoEntre(a, b);
-    const [A, B] = a.ordemRevelacao < b.ordemRevelacao ? [a, b] : [b, a];
-    const lista = PAR[tipo] || PAR.continuidade;
-    const k = usoPar[tipo] = (usoPar[tipo] === undefined ? i : usoPar[tipo] + 1);
-    const nota = notaDupla(A, B);
-    // os temas de cada carta já foram ditos nas fileiras (logo acima); aqui só o nome da posição e o que a dupla traz
-    const lado = (c) => NOME_POS[c.posicaoId];
-    const texto = juntar([ctr(maiusc(lista[k % lista.length](lado(A), lado(B)))), nota ? `Essa combinação traz ${nota}` : null]);
+    const chave = [p.a, p.b].sort().join('|');
+    const nota = notaDupla(a, b);
+    const corpo = COMBINA[chave] ? COMBINA[chave]() : [resultadoDe(tipo, p.a, p.b)];
+    const texto = juntar([...corpo, nota ? `Essa combinação traz ${nota}` : null]);
     return { posicoes: [p.a, p.b], rotulo: p.rotulo, tipo, rotuloTipo: p.relacao ? p.relacao.rotuloTipo : null, texto: S.contrair(texto) };
   });
   const diferenca = L.novo.carga - L.anterior.carga;
@@ -821,7 +853,7 @@ Cada resposta: comece respondendo à pergunta com o recado concreto da carta; ex
 
 RESUMO POR ÁREA (resumo.areas): saúde, trabalho, finanças, família e amor. Para cada área, diga em 2 ou 3 frases simples o que o novo ano traz, com base na carta do novo ciclo que melhor fala daquela área (informe posicaoId, sem citar o nome dela no texto) e no novo ano pessoal. Saúde é bem-estar e energia, nunca diagnóstico. AMOR: fale da disposição para viver o relacionamento (diálogo, carinho, parceria, leveza, compromisso); NUNCA fale em encontrar ou conhecer alguém, novo amor ou nova pessoa.
 
-ALQUIMIA DA VIRADA: analise os pares do dossiê (1+2, 1+3, 3+4, 4+5, 5+6, 1+4, 2+5, 3+6 — um item para cada par em alquimia.pares), a narrativa das cartas 1–3 (cicloAnterior), das cartas 4–6 (novoCiclo) e a totalidade (virada), cruzando com a passagem do ano pessoal que se encerra para o novo. Em cada par, diga o que é cada lado (o recado concreto) e o que a combinação traz, numa frase clara. Não force positividade; explique as contradições como equilíbrio possível.
+ALQUIMIA DA VIRADA: analise os pares do dossiê (1+2, 1+3, 3+4, 4+5, 5+6, 1+4, 2+5, 3+6 — um item para cada par em alquimia.pares), a narrativa das cartas 1–3 (cicloAnterior), das cartas 4–6 (novoCiclo) e a totalidade (virada), cruzando com a passagem do ano pessoal que se encerra para o novo. Cada par responde a uma pergunta concreta, com informação nova (pessoas, trabalho, dinheiro, recomeço, jeito de encerrar), nunca com frases vagas como "uma coisa fortalece a outra": Aprendizado e reconhecimento = quem e o que ajudou a pessoa a aprender; Aprendizado e desapego = como fechar o ano do jeito certo; Encerramento e oportunidade = o que sai e o que entra no lugar; Oportunidade e direcionamento = onde a oportunidade rende mais (trabalho e dinheiro); Foco e conselho = como manter o foco o ano todo; Aprendizado aplicado ao novo ciclo = como usar no novo ano o que aprendeu; Recursos anteriores aplicados ao futuro = que qualidade a pessoa já tem e onde usar; Transformação e orientação = como fazer a mudança sem sofrer. Não force positividade; explique as contradições como equilíbrio possível.
 
 PALAVRA DO ANO: uma única palavra, resultado da combinação entre numerologia, cartas, alquimia, oportunidades, desafios e conselho (o dossiê sugere uma; você pode escolher outra se justificar melhor). A justificativa diz o que as cartas disseram (sem o nome delas), o novo ano pessoal, a oportunidade e o conselho.
 O MESMO VALE PARA O FECHAMENTO: no resumo (levar, agradecer, deixar para trás, oportunidades, foco, conselho), nas áreas, nas combinações, na virada, na palavra do ano, na mensagem final, na afirmação e no conselho final, NÃO cite o nome das cartas. Diga o que elas disseram, com as palavras do dia a dia. Errado: "Leve a lição do Dez de Paus." Certo: "A lição de 2026: nem todo peso é seu."
