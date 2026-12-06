@@ -161,7 +161,10 @@ function gerar(PDFDocument, dados, formato) {
  */
 async function gerarRelatorioPortal(p) {
   let PDFDocument;
-  try { PDFDocument = require('pdfkit'); } catch (e) { throw new Error('PDFKit não está instalado no servidor.'); }
+  try { PDFDocument = require('pdfkit'); } catch (e) {
+    console.error('[pdf] pdfkit não carregou:', e.message, '| node', process.version);
+    throw new Error(`O gerador de PDF não carregou no servidor (Node ${process.version}; é preciso Node 22). Detalhe: ${e.message}`);
+  }
   if (!p.interpretacao || p.interpretacao.formato !== 'portal-ano-novo') throw new Error('Esta consulta não é do Portal de Ano Novo.');
   const formato = p.formato || process.env.ASTROGILDA_PORTAL_PDF_PADRAO || 'termico';
   return gerar(PDFDocument, p, formato === 'a4' ? 'a4' : 'termico');

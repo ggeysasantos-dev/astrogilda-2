@@ -25,7 +25,11 @@ app.use(criarRotasTarot({ interpretarComIA: criarInterpretadorAnthropic() }));
 
 app.get('/', (req, res) => res.redirect('/mesa/'));
 // /saude mostra se a IA está ligada (sem revelar a chave) — útil para conferir o Railway
-app.get('/saude', (req, res) => res.json({ ok: true, ia: Boolean(process.env.ANTHROPIC_API_KEY), modelo: process.env.ASTROGILDA_MODELO_IA || 'claude-sonnet-5-5' }));
+app.get('/saude', (req, res) => {
+  let pdf = true;
+  try { require('pdfkit'); } catch (e) { pdf = `não carrega: ${e.message}`.slice(0, 300); }
+  res.json({ ok: true, node: process.version, pdf, ia: Boolean(process.env.ANTHROPIC_API_KEY), modelo: process.env.ASTROGILDA_MODELO_IA || 'claude-sonnet-5-5' });
+});
 
 const porta = process.env.PORT || 3000;
 app.listen(porta, () => console.log(`Astrogilda no ar na porta ${porta} — abra /mesa/`));

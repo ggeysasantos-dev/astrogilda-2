@@ -656,7 +656,10 @@ function numerarPaginas(D, rodape) {
  */
 function gerarRelatorioCompleto(dados) {
   let PDFDocument;
-  try { PDFDocument = require('pdfkit'); } catch (e) { throw new Error('PDFKit não está instalado no servidor.'); }
+  try { PDFDocument = require('pdfkit'); } catch (e) {
+    console.error('[pdf] pdfkit não carregou:', e.message, '| node', process.version);
+    throw new Error(`O gerador de PDF não carregou no servidor (Node ${process.version}; é preciso Node 22). Detalhe: ${e.message}`);
+  }
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: 'A4', margins: MARGEM, bufferPages: true, autoFirstPage: false,
