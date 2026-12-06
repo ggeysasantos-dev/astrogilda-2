@@ -398,7 +398,7 @@ function compor(dossie, x) {
   /** O assunto da carta nesta tiragem: normal → o sentido principal; invertida → o primeiro sentido invertido. */
   const assunto = (c) => {
     if (c.invertida) { const t = (ficha(c).invertida || []).find(semCarta); if (t) return min(sp(t)); }
-    return min(sp(String(dito(c, 'fundamental')).split(/[,—]/)[0])); // só o núcleo: "dor emocional", "ruptura e revelação"
+    return min(sp(String(dito(c, 'fundamental')).split(/[,;—]/)[0])); // só o núcleo: "dor emocional", "ruptura e revelação"
   };
   /** O que a carta mostra, em frase corrida (sem "Indica…", sem nome de carta). */
   const mostra = (c) => {
@@ -440,7 +440,10 @@ function compor(dossie, x) {
     'causa-consequencia': (A, B) => `${maiusc(NOME_POS[A])} leva a ${NOME_POS[B]}: uma coisa puxa a outra`,
   };
   /** Contrações do português para os rótulos das posições ("de o" → "do", "a o" → "ao"…). */
-  const ctr = (t) => t.replace(/(^|\s)(de|em|a) (o|a|os|as) /g, (m, ini, p, art) => ini + ({ de: { o: 'do', a: 'da', os: 'dos', as: 'das' }, em: { o: 'no', a: 'na', os: 'nos', as: 'nas' }, a: { o: 'ao', a: 'à', os: 'aos', as: 'às' } }[p][art] + ' '));
+  const ctr = (t) => t.replace(/(^|\s)(de|em|a|De|Em|A) (o|a|os|as) /g, (m, ini, p, art) => {
+    const r = { de: { o: 'do', a: 'da', os: 'dos', as: 'das' }, em: { o: 'no', a: 'na', os: 'nos', as: 'nas' }, a: { o: 'ao', a: 'à', os: 'aos', as: 'às' } }[p.toLowerCase()][art];
+    return ini + (p[0] === p[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r) + ' ';
+  });
   const resultadoDe = (tipo, A, B) => ctr((RESULTADO[tipo] || RESULTADO.continuidade)(A, B));
   const combinacao = (c, o) => {
     const [A, B] = c.ordemRevelacao < o.ordemRevelacao ? [c, o] : [o, c];
@@ -467,16 +470,42 @@ function compor(dossie, x) {
     return `Isso conversa com ${NOME_POS[o.posicaoId]} (${conteudo(o)}): ${nota ? `juntas, elas trazem ${nota}` : CURTA[tipoEntre(c, o)] || CURTA.continuidade}`;
   };
 
+  // ---------- variação: cada consulta escolhe as suas frases, e uma mesma frase não se repete na consulta ----------
+  const v = (chave, lista) => escolher(lista, sem, chave);
+  const anoX = x.anoQueEncerra; const anoY = x.anoNovo;
+  const apAno = (n, campo, i = 0) => { const a = ano(n) || {}; const l = a[campo] || []; return min(sp(l[i] || l[0] || '')); };
+  const temas6 = (c) => S.temasDe(c.cartaId);
+  const nucleo = (t) => min(sp(String(t).split(/[,;—]/)[0]));
+  /** Carta que, nesta tiragem, fala de algo difícil (tema pesado de pé, ou sentido invertido negativo). */
+  // invertida: só não é difícil quando a carta de pé é pesada (aí a inversão alivia, ex.: dor → cura)
+  const dificil = (c) => (c.invertida ? polaridade(c) <= 0 : temas6(c).some((t) => S.NEGATIVOS.has(t)));
+  /** Como a carta entra na história das fileiras (sem repetir o recado inteiro). */
+  const narr = (c) => {
+    if (c.posicaoId === 'desapego') return nucleo(dito(c, 'sombra'));
+    if (c.posicaoId === 'gratidao') return muitoPesada(c) ? `ter atravessado ${assunto(c)}` : dificil(c) ? nucleo(dito(c, 'aprendizados')) : assunto(c);
+    return dificil(c) ? nucleo(dito(c, 'luz')) : assunto(c);
+  };
+  const aplicacoesUsadas = new Set();
+  const aplicacaoDe = (c) => {
+    const a = temas6(c).map((t) => APLICACOES[t]).find((t) => t && !aplicacoesUsadas.has(t));
+    if (a) aplicacoesUsadas.add(a);
+    return a || null;
+  };
+
   // ---------- 1. Lição ----------
   const c1 = P.licao;
+  const nota12 = notaDupla(c1, P.gratidao);
+  const ap1 = aplicacaoDe(c1);
   const r1 = juntar([
     muitoPesada(c1)
-      ? `${x.anoQueEncerra} ensinou pelo caminho mais difícil, e a lição que fica é esta: ${conteudo(c1)}`
-      : escolher([`A lição que ${x.anoQueEncerra} deixa para você é esta: ${conteudo(c1)}`, `A lição de ${x.anoQueEncerra} é clara: ${conteudo(c1)}`], sem, 'q1'),
-    `Ela vem do que você viveu neste ano: ${mostra(c1)}`,
-    ctr(conversa(c1, P.gratidao)),
-    `Seu caminho de vida ${x.caminho} confirma: ${min(fr(N(x.caminho).aprendizados[0]))}`,
-    `Para ${x.anoNovo}, leve isto com você: ${dito(c1, 'desenvolvimentoPessoal')}`,
+      ? `${anoX} não foi um ano fácil, e justamente por isso deixa uma lição valiosa: ${conteudo(c1)}`
+      : v('q1a', [`Olhando para trás, ${anoX} deixa uma lição bem clara para você: ${conteudo(c1)}`, `Se tem uma coisa que ${anoX} quis te ensinar, é esta: ${conteudo(c1)}`, `A lição que fica de ${anoX} é esta: ${conteudo(c1)}`]),
+    dificil(c1) ? v('q1c', [`Ela veio de momentos de ${assunto(c1)}, que agora ficam para trás`, `Você aprendeu isso passando por ${assunto(c1)}, e esse aprendizado é seu`])
+      : v('q1b', [`Ela nasce de tudo o que você viveu: ${mostra(c1)}`, `Você aprendeu isso na prática, vivendo ${mostra(c1)}`, `Foi no dia a dia que isso apareceu: ${mostra(c1)}`]),
+    nota12 ? `E, somada ao que você tem para agradecer, essa lição traz ${nota12}` : null,
+    `Isso tem tudo a ver com o seu caminho de vida ${x.caminho}: ${min(fr(N(x.caminho).aprendizados[0]))}`,
+    `Para ${anoY}, leve isto com você: ${dito(c1, 'desenvolvimentoPessoal')}`,
+    ap1 ? `Um jeito prático de usar essa lição: ${ap1}` : null,
   ]);
 
   // ---------- 2. Gratidão ----------
@@ -484,115 +513,142 @@ function compor(dossie, x) {
   const r2 = juntar([
     muitoPesada(c2)
       ? `Agradeça por ter atravessado uma fase de ${assunto(c2)}: você saiu dela mais forte do que entrou`
-      : escolher([`Agradeça pelo que ${x.anoQueEncerra} mostrou de bom em você: ${conteudo(c2)}`, `O presente de ${x.anoQueEncerra} para você foi este: ${conteudo(c2)}`], sem, 'q2'),
-    muitoPesada(c2) ? `E reconheça o que essa fase mostrou em você: ${conteudo(c2)}`
-      : c2.invertida ? `E isso vale ainda mais porque o ano também trouxe ${assunto(c2)}, e você seguiu em frente` : `Isso apareceu no seu ano assim: ${mostra(c2)}`,
-    ctr(conversa(c2, P.foco)),
-    `Seu número da alma ${x.alma} mostra o que te move por dentro: ${min(fr(N(x.alma).motivacoes[0]))}`,
-    `Uma dica: anote três momentos bons de ${x.anoQueEncerra}, mesmo pequenos, e guarde essa lista para reler no começo do ano`,
+      : v('q2a', [`Agradeça pelo que ${anoX} mostrou de bom em você: ${conteudo(c2)}`, `O presente de ${anoX} para você foi este: ${conteudo(c2)}`, `Vale reconhecer o que você mostrou de melhor em ${anoX}: ${conteudo(c2)}`]),
+    muitoPesada(c2) ? `E reconheça o que essa fase revelou em você: ${conteudo(c2)}`
+      : c2.invertida ? `E isso vale ainda mais porque o ano também trouxe ${assunto(c2)}, e você seguiu em frente`
+        : dificil(c2) ? `Isso veio de uma fase de ${assunto(c2)}, e você atravessou` : v('q2b', [`Isso apareceu no seu ano assim: ${mostra(c2)}`, `Deu para ver isso em momentos de ${mostra(c2)}`]),
+    v('q2d', [`Reconhecer isso é importante: são essas qualidades que você leva para ${anoY}`, `Não deixe isso passar batido: é com isso que você entra em ${anoY}`]),
+    `O seu número da alma ${x.alma} explica por que isso importa tanto: ${min(fr(N(x.alma).motivacoes[0]))}`,
+    v('q2c', [`Uma sugestão simples: anote três momentos bons de ${anoX}, mesmo pequenos, e releia essa lista no começo do ano`,
+      `Antes da virada, agradeça em voz alta por três coisas deste ano, nem que sejam pequenas`,
+      `Se puder, escreva um bilhete de agradecimento para alguém que fez parte do seu ${anoX}`]),
   ]);
 
   // ---------- 3. Desapego ----------
   const c3 = P.desapego;
   const desafioTxt = DESAFIOS[x.desafio] ? DESAFIOS[x.desafio].desafio[0] : null;
   const r3 = juntar([
-    `O que pode ficar em ${x.anoQueEncerra} é isto: ${conteudo(c3)}`,
+    v('q3a', [`O que pode ficar em ${anoX} é isto: ${conteudo(c3)}`, `Para entrar mais leve em ${anoY}, vale deixar isto para trás: ${conteudo(c3)}`]),
     pesadaNormal(c3)
-      ? `É um peso de ${assunto(c3)}, e ele não precisa ir com você para ${x.anoNovo}`
-      : c3.invertida
+      ? `É um peso de ${assunto(c3)}, e ele não precisa ir com você`
+      : c3.invertida && polaridade(c3) < 0
         ? `O que está travando aqui é ${assunto(c3)}, e isso pode ir embora`
+        : c3.invertida
+          ? `E a boa notícia: ${assunto(c3)} já começa a aparecer em você`
         : `Não é largar o que é bom (${assunto(c3)}); é soltar o excesso, a cobrança e o apego`,
     `Na prática, deixe ir: ${dito(c3, 'resistencias')}`,
     'Desapegar, aqui, não é cortar pessoas nem tomar decisões drásticas: é soltar, com calma, hábitos, medos e expectativas que pesam',
-    ctr(conversa(c3, P.oportunidades)),
-    desafioTxt ? `Seu desafio numerológico ${x.desafio} ajuda nisso: ${min(fr(desafioTxt))}` : null,
+    desafioTxt ? `O seu desafio numerológico ${x.desafio} ajuda nisso: ${min(fr(desafioTxt))}` : null,
   ]);
 
   // ---------- 4. Oportunidades ----------
   const c4 = P.oportunidades;
+  const nota34 = notaDupla(c3, c4);
   const r4 = juntar([
-    `Em ${x.anoNovo}, o que se abre para você é isto: ${conteudo(c4)}`,
-    pesadaNormal(c4)
+    v('q4a', [`Em ${anoY}, o que se abre para você é isto: ${conteudo(c4)}`, `A porta que se abre em ${anoY} é esta: ${conteudo(c4)}`]),
+    !c4.invertida && dificil(c4)
       ? `Essa chance aparece quando você cuida de ${assunto(c4)}: cuidando disso, as portas se abrem`
       : c4.invertida && c4.carga < 0
         ? `E a notícia é boa: ${assunto(c4)}`
         : c4.invertida
           ? `Para aproveitar bem, cuide de um ponto: ${assunto(c4)}`
           : `É tempo de ${mostra(c4)}`,
-    ctr(conversa(c4, P.licao)),
-    `Seu número de expressão ${x.expressao} mostra o talento que ajuda você a aproveitar isso: ${min(fr(N(x.expressao).talentos[0]))} E o ano pessoal ${x.apY} favorece ${min(fr(ano(x.apY).favorece[0]))}`,
+    nota34 ? `E quando você solta o que pesa, isso fica ainda mais claro: ${nota34}` : null,
+    `Você tem talento para aproveitar isso. O seu número de expressão ${x.expressao} mostra: ${min(fr(N(x.expressao).talentos[0]))} E o ano pessoal ${x.apY} favorece ${min(fr(ano(x.apY).favorece[0]))}`,
     'As possibilidades estão aí, e quem faz acontecer é você',
   ]);
 
   // ---------- 5. Foco ----------
   const c5 = P.foco;
-  const ap5 = S.temasDe(c5.cartaId).map((t) => APLICACOES[t]).filter(Boolean).slice(0, 2);
+  const ap5 = [aplicacaoDe(c5), aplicacaoDe(c5)].filter(Boolean);
   const r5 = juntar([
-    `Em ${x.anoNovo}, ponha a sua energia nisto: ${conteudo(c5)}`,
+    v('q5a', [`Em ${anoY}, ponha a sua energia nisto: ${conteudo(c5)}`, `O seu foco em ${anoY} é este: ${conteudo(c5)}`]),
     ap5.length ? `No dia a dia, isso quer dizer: ${ap5.join('; ')}` : `No dia a dia, isso quer dizer: ${dito(c5, 'trabalho')}`,
-    pesadaNormal(c5) ? `O cuidado do ano é com ${assunto(c5)}: quando você cuida disso, o resto anda` : c5.invertida ? `O ponto de atenção: ${assunto(c5)}` : `Esse foco traz ${mostra(c5)}`,
-    ctr(conversa(c5, P.conselho)),
-    `No ano pessoal ${x.apY}, o seu ponto de atenção é ${min(fr(ano(x.apY).cuidado[0]))}`,
+    !c5.invertida && dificil(c5) ? `O cuidado do ano é não cair em ${assunto(c5)}: quando você cuida disso, o resto anda` : c5.invertida && dificil(c5) ? `O ponto de atenção: ${assunto(c5)}` : `Esse foco traz ${mostra(c5)}`,
+    'É nisso que vale colocar tempo e atenção, mesmo quando aparecerem outras urgências',
+    `No ano pessoal ${x.apY}, fique de olho em ${min(fr(ano(x.apY).cuidado[0]))}`,
+    v('q5c', ['Uma boa pergunta para se fazer toda semana: o que eu fiz hoje por isso?',
+      'Vale escrever esse foco num papel e deixar num lugar onde você veja todo dia',
+      'Quando surgir um convite ou uma decisão, pergunte: isso me aproxima ou me afasta desse foco?']),
   ]);
 
   // ---------- 6. Conselho ----------
   const c6 = P.conselho;
   const lembrete6 = dito(c6, 'advertencias');
+  const ap6 = aplicacaoDe(c6);
   const r6 = juntar([
-    `O conselho das cartas para ${x.anoNovo} é este: ${dito(c6, 'conselhos')}`,
+    v('q6a', [`O conselho das cartas para ${anoY} é este: ${dito(c6, 'conselhos')}`, `Se eu tivesse que te dar um conselho só para ${anoY}, seria este: ${dito(c6, 'conselhos')}`]),
+    ap6 ? `Na prática, comece por aqui: ${ap6}` : null,
     leve(lembrete6) ? `E um lembrete: ${lembrete6}` : null,
-    `Juntando a mesa toda: o que você aprendeu em ${x.anoQueEncerra} prepara você para o que se abre em ${x.anoNovo}, e soltar o que pesa deixa o caminho livre`,
-    ctr(conversa(c6, P.desapego)),
-    `A energia que acompanha o seu ano: ${min(fr(arcAnual.anual[0]))} E o ano pessoal ${x.apY} aconselha: ${min(fr(ano(x.apY).conselho[0]))}`,
+    `A energia que acompanha o seu ano é de ${min(fr(arcAnual.anual[0])).replace(/^ano de /, '')} E o ano pessoal ${x.apY} aconselha: ${min(fr(ano(x.apY).conselho[0]))}`,
+    v('q6c', ['Guarde esse conselho para os dias de dúvida: ele foi tirado para o seu ano, e não para o de qualquer pessoa',
+      'Nos momentos de indecisão, volte a ele: é uma orientação simples, mas que faz diferença quando você pratica',
+      'Não precisa seguir tudo de uma vez: escolha uma parte desse conselho e comece por ela']),
   ]);
 
   const leituras = [r1, r2, r3, r4, r5, r6].map((texto, i) => ({ posicaoId: x.cartas[i].posicaoId, texto: S.contrair(texto) }));
 
   // ---------- abertura e transição ----------
   const abertura = juntar([
-    escolher([`${x.primeiroNome}, que bom ter você aqui`, `${x.primeiroNome}, a mesa está pronta para você`, `Que alegria ter você na mesa, ${x.primeiroNome}`], sem, 'ab'),
-    `Esta é a sua consulta do ${CONFIG.nome}, para a virada de ${x.anoQueEncerra} para ${x.anoNovo}`,
-    'Na primeira fileira estão as cartas do ano que termina; na segunda, as do ano que começa. Vamos ver o que elas dizem para você',
+    v('ab', [`${x.primeiroNome}, que bom ter você aqui`, `${x.primeiroNome}, a mesa está pronta para você`, `Que alegria ter você na mesa, ${x.primeiroNome}`]),
+    `Esta é a sua consulta do ${CONFIG.nome}, para a virada de ${anoX} para ${anoY}`,
+    'Na primeira fileira estão as cartas do ano que termina; na segunda, as do ano que começa. Vamos ver, com calma, o que elas dizem para você',
   ]);
   const transicao = juntar([
-    `Em ${x.anoQueEncerra} você viveu um ano pessoal ${x.apX}: ${min(sp(ano(x.apX).tema[0]))}`,
-    `Em ${x.anoNovo} você entra num ano pessoal ${x.apY}: ${min(sp(ano(x.apY).tema[0]))}`,
+    `Em ${anoX} você viveu um ano pessoal ${x.apX}: ${apAno(x.apX, 'tema')}`,
+    `Em ${anoY} você entra num ano pessoal ${x.apY}: ${apAno(x.apY, 'tema')}`,
     TRANSICOES[x.apX],
-    `No mundo, ${x.anoNovo} é um ano universal ${x.universal}: ${min(sp(ANOS_UNIVERSAIS[x.universal][0]))}`,
-    `E a energia do seu ano fala de ${arcAnual.palavrasChave.slice(0, 3).join(', ')}`,
+    `No mundo, ${anoY} é um ano universal ${x.universal}: ${min(sp(ANOS_UNIVERSAIS[x.universal][0]))}`,
   ]);
 
-  // ---------- alquimia (o que a combinação traz, em linguagem simples) ----------
+  // ---------- alquimia: a história das duas fileiras, sem repetir os recados ----------
   const L = x.linhas;
   const cicloAnterior = juntar([
-    `De ${x.anoQueEncerra} ficam três recados para você`,
-    `Lição: ${conteudo(P.licao)}`, `Gratidão: ${conteudo(P.gratidao)}`, `O que pode ficar para trás: ${conteudo(P.desapego)}`,
-    L.anterior.carga >= 0 ? 'É um fechamento bom: o ano termina deixando mais aprendizado do que peso' : 'Foi um ano que pediu muito de você, e você está saindo dele mais forte',
-    `Isso combina com o seu ano pessoal ${x.apX}, que agora se encerra`,
+    `Pelas cartas, ${anoX} teve três marcas: ${narr(P.licao)}, que virou aprendizado; ${narr(P.gratidao)}, que merece reconhecimento; e ${narr(P.desapego)}, que já pode ficar para trás`,
+    L.anterior.carga >= 0 ? v('ca', ['É um fechamento bom: o ano termina deixando mais aprendizado do que peso', 'O saldo é positivo: você termina o ano com mais do que começou'])
+      : v('ca2', ['Foi um ano que pediu muito de você, e você está saindo dele mais forte', 'Não foi um ano leve, mas foi um ano que te fez crescer']),
+    `É o fim de um ciclo: ${apAno(x.apX, 'cicloEncerramento')}`,
   ]);
   const novoCiclo = juntar([
-    `Para ${x.anoNovo}, as cartas trazem três recados`,
-    `Oportunidade: ${conteudo(P.oportunidades)}`, `Onde pôr a energia: ${conteudo(P.foco)}`, `Conselho: ${conteudo(P.conselho)}`,
-    L.novo.carga >= L.anterior.carga ? `${x.anoNovo} chega mais leve que ${x.anoQueEncerra}: o ano que vem traz mais fôlego` : `${x.anoNovo} é um ano de construir com calma, e cada passo conta`,
-    `Seu ano pessoal ${x.apY} dá o tom: ${min(sp(ano(x.apY).favorece[0]))}`,
+    `Para ${anoY}, o desenho é outro: ${narr(P.oportunidades)} aparece como porta que se abre, ${narr(P.foco)} como foco e ${narr(P.conselho)} como orientação`,
+    L.novo.carga >= L.anterior.carga ? `${anoY} chega com mais fôlego do que ${anoX}` : `${anoY} é um ano de construir com calma, e cada passo conta`,
+    `O seu ano pessoal ${x.apY} dá o tom: ${apAno(x.apY, 'tema', 1)}`,
   ]);
-  const mostradas = new Set(); // o recado de cada posição aparece só no primeiro par em que ela entra
-  const pares = x.pares.map((p) => {
+  // combinações: o que a dupla traz, com os temas (não repete o recado inteiro de cada carta)
+  const PAR = {
+    reforco: [(a, b) => `${a} e ${b} falam a mesma língua: esse recado vem forte para você`, (a, b) => `${a} e ${b} apontam para o mesmo lado, e isso dá firmeza ao caminho`],
+    complementacao: [(a, b) => `${a} e ${b} se completam: uma coisa fortalece a outra`, (a, b) => `${a} ganha ainda mais sentido com ${b}`],
+    contradicao: [(a, b) => `${a} e ${b} puxam para lados diferentes; o segredo é dar espaço aos dois, cada um na sua hora`, (a, b) => `Entre ${a} e ${b} existe uma tensão boa, que pede equilíbrio e não escolha`],
+    espelhamento: [(a, b) => `${a} e ${b} se refletem: o mesmo recado aparece duas vezes, para você não esquecer`],
+    bloqueio: [(a, b) => `Cuidando de ${a}, ${b} flui melhor`],
+    transformacao: [(a, b) => `${a} se transforma em ${b}: o que você viveu vira base para o que vem`, (a, b) => `Aqui ${a} vira ${b}: é uma mudança de fase de verdade`],
+    progressao: [(a, b) => `${a} prepara o terreno para ${b}: é um passo de cada vez`],
+    resolucao: [(a, b) => `${b} mostra a saída para ${a}`],
+    transicao: [(a, b) => `É uma passagem: sai ${a}, entra ${b}`, (a, b) => `${a} fecha uma etapa para ${b} começar`],
+    ruptura: [(a, b) => `${a} encerra uma etapa para ${b} poder abrir`],
+    continuidade: [(a, b) => `${a} continua em ${b}: o caminho segue na mesma direção`, (a, b) => `De ${a} para ${b}, há um fio que não se rompe`],
+    'causa-consequencia': [(a, b) => `${a} leva a ${b}: uma coisa puxa a outra`],
+  };
+  const usoPar = {};
+  const pares = x.pares.map((p, i) => {
     const a = P[p.a]; const b = P[p.b];
     const tipo = p.relacao ? p.relacao.tipo : tipoEntre(a, b);
     const [A, B] = a.ordemRevelacao < b.ordemRevelacao ? [a, b] : [b, a];
+    const lista = PAR[tipo] || PAR.continuidade;
+    const k = usoPar[tipo] = (usoPar[tipo] === undefined ? i : usoPar[tipo] + 1);
     const nota = notaDupla(A, B);
-    const lados = [A, B].filter((c) => !mostradas.has(c.posicaoId)).map((c) => { mostradas.add(c.posicaoId); return `${maiusc(NOME_POS[c.posicaoId])}: ${conteudo(c)}`; }).join('. ');
-    const resultado = resultadoDe(tipo, A.posicaoId, B.posicaoId);
-    const texto = juntar([resultado, lados || null, nota ? `Essa combinação traz: ${nota}` : null]);
+    // os temas de cada carta já foram ditos nas fileiras (logo acima); aqui só o nome da posição e o que a dupla traz
+    const lado = (c) => NOME_POS[c.posicaoId];
+    const texto = juntar([ctr(maiusc(lista[k % lista.length](lado(A), lado(B)))), nota ? `Essa combinação traz ${nota}` : null]);
     return { posicoes: [p.a, p.b], rotulo: p.rotulo, tipo, rotuloTipo: p.relacao ? p.relacao.rotuloTipo : null, texto: S.contrair(texto) };
   });
   const diferenca = L.novo.carga - L.anterior.carga;
   const virada = juntar([
-    diferenca >= 0 ? `Olhando as seis cartas juntas, a virada é boa: ${x.anoNovo} chega mais leve do que ${x.anoQueEncerra} foi` : `Olhando as seis cartas juntas, ${x.anoNovo} é um ano de construir com calma, e você tem o que precisa para isso`,
-    `A chave da virada é esta: quando você solta ${dito(P.desapego, 'bloqueios')}, abre espaço para ${conteudo(P.oportunidades)}`,
-    `A passagem do ano pessoal ${x.apX} para o ${x.apY} confirma esse movimento`,
-    `Daí vem a sua palavra para ${x.anoNovo}`,
+    diferenca >= 0 ? `Olhando as seis cartas juntas, a virada é boa: ${anoY} chega mais leve do que ${anoX} foi` : `Olhando as seis cartas juntas, ${anoY} é um ano de construir com calma, e você tem o que precisa para isso`,
+    v('vr', ['A grande virada da sua mesa está em trocar o peso do que você solta pela porta que se abre: é aí que o ano muda de cor',
+      'A chave da virada é simples: quanto mais você solta o que pesa, mais espaço sobra para o que está chegando']),
+    `É uma transformação que combina com o seu ano pessoal ${x.apY}: ${apAno(x.apY, 'cicloTransformacao')}`,
+    `Daí vem a sua palavra para ${anoY}`,
   ]);
 
   // ---------- resumo ----------
@@ -644,39 +700,44 @@ function compor(dossie, x) {
   const pal = x.palavra;
   const palavraDoAno = {
     palavra: pal.palavra,
-    justificativa: S.contrair(`${pal.palavra} resume o que as suas cartas disseram e combina com o seu ano pessoal ${x.apY}. Ela junta o que se abre em ${x.anoNovo} (${conteudo(P.oportunidades)}), onde pôr a sua energia (${conteudo(P.foco)}) e o conselho do ano (${dito(P.conselho, 'conselhos')}). Quando ficar em dúvida, volte para ela.`),
+    justificativa: S.contrair(`${pal.palavra} é a palavra que resume a sua mesa para ${x.anoNovo} e combina com o seu ano pessoal ${x.apY}. Use como um lembrete: quando ficar em dúvida entre dois caminhos, escolha o que tem mais ${pal.palavra.toLowerCase()}.`),
   };
 
   // ---------- afirmação ----------
   const dons = sp(N(x.expressao).talentos[0]).split(/, | e /).map((t) => t.trim().toLowerCase()).filter(Boolean);
   const dom = dons.length > 1 ? `${dons[0]} e ${dons[1]}` : dons[0];
-  const afirmacao = S.contrair(`Eu levo comigo esta lição: ${licaoTxt}. Eu deixo em ${x.anoQueEncerra} o que já não me serve, me abro para ${oportTxt} e confio no meu jeito de ${dom}. ${pal.palavra} é a minha palavra para ${x.anoNovo}.`);
+  const afirmacao = S.contrair(v('af', [
+    `Eu fecho ${anoX} com gratidão pelo que aprendi e solto o que já não me serve. Eu abro espaço para o novo, confio no meu jeito de ${dom} e deixo que ${pal.palavra.toLowerCase()} guie o meu ${anoY}.`,
+    `Eu agradeço tudo o que ${anoX} me ensinou e sigo mais leve. Em ${anoY}, eu confio no meu jeito de ${dom}, e ${pal.palavra} é a minha palavra.`,
+  ]));
 
-  // ---------- mensagem final ----------
+  // ---------- mensagem final (curta, afetiva, sem repetir os recados) ----------
   const mensagemFinal = juntar([
-    `${x.primeiroNome}, de ${x.anoQueEncerra} você leva uma lição que tem muito valor: ${licaoTxt}`,
-    `Para ${x.anoNovo}, abra espaço para ${oportTxt}, e ponha a sua energia em ${focoTxt}`,
-    `E siga o conselho das cartas: ${min(conselhoTxt)}`,
-    `Guarde a palavra ${pal.palavra}: ela é a sua bússola num ano pessoal ${x.apY}`,
-    'Vá com leveza. As cartas mostram o caminho, e quem caminha é você',
+    v('mf1', [`${x.primeiroNome}, obrigada por abrir este portal comigo`, `${x.primeiroNome}, que bom que você veio`]),
+    L.anterior.carga < 0 ? `Eu sei que ${anoX} pediu muito de você, e mesmo assim você chegou até aqui com o coração aberto` : `Você fecha ${anoX} com mais aprendizado do que peso, e isso já é motivo para comemorar`,
+    `Que ${anoY} chegue do jeito que as suas cartas mostram: ${apAno(x.apY, 'tema', 1)}`,
+    `Guarde a palavra ${pal.palavra} perto de você`,
+    v('mf2', ['Vá com leveza: as cartas mostram o caminho, e quem caminha é você', 'E vá com leveza: o caminho está aberto, e o primeiro passo é seu']),
   ]);
 
-  // ---------- conselho final ----------
-  const temaY = ANOS_PESSOAIS[x.apY] ? min(sp(ANOS_PESSOAIS[x.apY].tema[0])) : null;
-  const desafiosMesa = ORDEM.map((id) => P[id]).filter((c) => desafiadora(c) || pesada(c));
-  // o cuidado do caminho é dito com leveza: avisos pesados (angústia, ajuda profissional) ficam nas respostas, não no fechamento
-  const cartaCuidado = desafiosMesa.find((c) => !/angusti|profissional|depress|desesper|morte/.test(sa(ficha(c).advertencias)));
+  // ---------- conselho final: uma conversa, não uma lista ----------
+  // Não repete os recados das respostas: traz o arco do ano, o ponto mais luminoso da mesa, um cuidado e um plano simples.
+  const desafiosMesa = ORDEM.map((id) => P[id]).filter((c) => (desafiadora(c) || pesada(c)) && c.posicaoId !== 'conselho');
+  const cartaCuidado = desafiosMesa.find((c) => leve(ficha(c).advertencias || ''));
   const cuidado = cartaCuidado ? dito(cartaCuidado, 'advertencias') : null;
+  const luminosa = ['oportunidades', 'foco', 'licao', 'conselho'].map((id) => P[id]).filter((c) => !c.invertida).sort((a, b) => b.carga - a.carga)[0];
+  const brilho = luminosa ? dito(luminosa, 'luz') : null;
+  const apInicio = aplicacaoDe(P.oportunidades) || aplicacaoDe(P.licao);
   const conselhoFinal = juntar([
-    `${x.primeiroNome}, para fechar, veja o que a sua mesa inteira está dizendo`,
-    `A lição de ${x.anoQueEncerra} é esta: ${licaoTxt}`,
-    `Esse ano também mostrou qualidades suas que merecem gratidão: ${gratidaoTxt}`,
-    `O que pode ficar para trás é ${soltarTxt}. Não precisa ser de uma vez: um pouco a cada dia já faz diferença`,
-    `Você sai de um ano pessoal ${x.apX} e entra num ano pessoal ${x.apY}${temaY ? `, ${temaY}` : ''}`,
-    cuidado ? `Um cuidado para o caminho: ${cuidado}` : 'As cartas não trazem nenhum grande peso: o caminho está aberto',
-    `Em ${x.anoNovo}, chegam boas possibilidades: ${oportTxt}`,
-    `E você tem o que precisa para isso: ${forcaTxt}`,
-    'Você não precisa resolver o ano inteiro no primeiro dia de janeiro. Um passo de cada vez, com leveza',
+    v('cf1', [`${x.primeiroNome}, se eu pudesse resumir a sua mesa numa conversa, eu diria assim`, `${x.primeiroNome}, antes de você ir, quero juntar tudo numa conversa só`]),
+    `${L.anterior.carga < 0 ? 'Você vem de um ano que exigiu bastante' : 'Você vem de um ano que te ensinou muito'}, e entra num ano pessoal ${x.apY}, tempo de ${apAno(x.apY, 'favorece', 1)}`,
+    brilho ? `O que mais brilha na sua mesa é isto: ${brilho}. Use isso a seu favor` : null,
+    cuidado ? `O que pede atenção é outra coisa: ${cuidado}` : 'E a boa notícia é que a sua mesa não traz nenhum grande peso: o caminho está aberto',
+    apInicio ? `Para começar o ano, uma ideia prática: ${apInicio}` : null,
+    `Ao longo dos meses, lembre: ${apAno(x.apY, 'conselho', 1)}`,
+    `E nos dias de cansaço, volte para o essencial: ${apAno(x.apY, 'desenvolvimentoPessoal')}`,
+    v('cf2', ['Você não precisa resolver o ano inteiro em janeiro. Um passo de cada vez, com leveza, já muda muita coisa',
+      'O ano não se resolve num dia só. Vá no seu ritmo, cuidando bem de você, e deixe o resto acontecer']),
   ]);
 
   return {
@@ -752,6 +813,9 @@ AS SEIS PERGUNTAS (responda exatamente a elas, sem trocar por previsão mensal):
 
 JEITO DE FALAR (obrigatório): palavras simples do dia a dia, frases curtas, como uma cartomante conversando com uma pessoa comum. Responda logo na primeira frase, de forma clara e afirmativa. Comece pelo lado bom e pelo que a pessoa pode fazer. Carta difícil: mostre o que está sendo superado e o caminho, sem drama. Nada de termos técnicos (arquétipo, polaridade, eixo, interiorização, dossiê) e nada de rodeios ou dúvida ("talvez", "pode ser que", "costuma", "tende a"). A pessoa chega aflita e deve sair leve, com clareza do que as cartas disseram.
 
+JEITO DE CONVERSAR: escreva como uma taróloga experiente e carinhosa conversando com a pessoa à mesa, não como um relatório. Frases variadas, naturais, com calor humano. Nada de fórmulas repetidas ("Isso conversa com…", "A lição: …" em todo lugar).
+SEM REPETIÇÃO: cada recado aparece uma vez, na resposta da sua carta, e no máximo mais uma vez no resumo. As combinações, a virada, a mensagem final, a afirmação e o conselho final NÃO repetem as frases das respostas: trazem algo novo (o sentido da combinação, o arco do ano, um cuidado, um plano simples para começar o ano). O controle de qualidade recusa trechos repetidos em 3 ou mais partes.
+CONSELHO FINAL É UMA CONVERSA: junte a mesa numa fala humana — de onde a pessoa vem, para onde vai (ano pessoal), o que mais brilha, o que pede atenção e um primeiro passo prático. Não é uma lista dos recados.
 NUNCA CITE O NOME DAS CARTAS (regra principal): o nome e a imagem de cada carta já aparecem ao lado da resposta. No texto, diga o que a carta disse, com frases concretas do dia a dia, e o que a combinação traz. Errado: "Dez de Paus mostra sobrecarga." Certo: "A lição que fica é esta: nem todo peso é seu." Errado: "Seis de Copas completa A Lua." Certo: "A lição e o que você agradece se completam: uma dá força para a outra." Também não cite o arcano do ano pelo nome: diga a energia que ele traz.
 Cada resposta: comece respondendo à pergunta com o recado concreto da carta; explique em palavras simples de onde vem esse recado; diga o que a combinação com a carta relacionada traz (sem nomes, usando "a lição", "o que você agradece", "o que você solta", "o que se abre", "o seu foco", "o conselho"); traga os números pessoais pertinentes (com os valores exatos do dossiê); termine com um direcionamento aplicável ao cotidiano. Carta invertida: diga o sentido invertido direto, sem explicar a técnica. Nada pode ficar vago ou deixar a pessoa confusa: cada frase diz uma coisa clara.
 
@@ -852,6 +916,19 @@ function verificar(entrada, dossie, x) {
     ...leituras.map((l) => [`resposta de “${P[l.posicaoId] ? P[l.posicaoId].rotulo : l.posicaoId}”`, l.texto]),
     ...(alq.pares || []).map((p) => [`combinação ${(p.posicoes || []).join(' + ')}`, p.texto]),
     ...Object.entries(areas).map(([k, a]) => [`área ${k}`, a && a.texto]), ['palavra do ano', pal.justificativa]];
+  // REPETIÇÃO: um mesmo trecho (8 palavras seguidas) pode aparecer em no máximo 2 partes da consulta
+  // (na resposta da carta e, se for o caso, no resumo). Mais que isso soa robótico.
+  const partes = [...ondeCita.map(([, t]) => t), ...Object.values(entrada.resumo || {}).filter((t) => typeof t === 'string'),
+    entrada.mensagemFinal, entrada.afirmacao, entrada.conselhoFinal].filter((t) => typeof t === 'string');
+  const contagem = new Map();
+  partes.forEach((t) => {
+    const w = sa(t).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+    const vistos = new Set();
+    for (let i = 0; i + 8 <= w.length; i += 1) vistos.add(w.slice(i, i + 8).join(' '));
+    vistos.forEach((g) => contagem.set(g, (contagem.get(g) || 0) + 1));
+  });
+  const repetidos = [...contagem].filter(([, n]) => n >= 3).map(([g]) => g);
+  if (repetidos.length) erros.push(`trecho repetido em 3 ou mais partes da consulta: "${repetidos[0]}…" — diga uma vez e, no fechamento, traga algo novo`);
   ondeCita.forEach(([onde, t]) => { const c = typeof t === 'string' && citaCarta(t); if (c) erros.push(`${onde} cita a carta ${c.nome}; diga o que ela disse, sem o nome`); });
   [ab, entrada.transicaoNumerologica, alq.cicloAnterior, alq.novoCiclo, alq.virada, ...Object.values(r).filter((v) => typeof v === 'string'), ...Object.values(areas).map((a) => a && a.texto), pal.justificativa, mf, af, cf]
     .filter((t) => typeof t === 'string')

@@ -68,6 +68,10 @@ function aplicarRespostaIA(tiragem, entrada, contexto, perfil = null) {
 
 async function interpretarTiragem(p) {
   const r = await motor.interpretarConsulta(p);
+  // registro no log do servidor (Railway → Deployments → Logs): quem escreveu o texto e por quê.
+  // Sem nome, data ou texto da consulta: só a origem e os primeiros avisos técnicos.
+  const it = r.interpretacao || {};
+  console.log(`[consulta] mesa=${(p.tiragem || {}).mesaId} origem=${it.origem}${(it.avisos || []).length ? ` avisos=${JSON.stringify(it.avisos.slice(0, 3)).slice(0, 600)}` : ''}`);
   return { interpretacao: r.interpretacao, identificacao: r.identificacao };
 }
 

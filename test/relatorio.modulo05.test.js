@@ -51,7 +51,9 @@ test('motor: afirmação em 1ª pessoa; conselho final diz o que as cartas disse
   assert.match(it.afirmacao, /^Eu /);
   assert.ok(!/garant|com certeza/i.test(it.afirmacao));
   tiragem.cartas.forEach((c) => assert.ok(!it.conselhoFinal.includes(c.nome), `o conselho cita ${c.nome}`));
-  assert.ok(/A lição de \d{4} é esta:/.test(it.conselhoFinal), 'o conselho diz qual é a lição');
+  assert.ok(/ano pessoal \d+/.test(it.conselhoFinal), 'o conselho traz o ano pessoal');
+  // o conselho final é uma conversa nova: não repete as frases das respostas
+  it.leituras.forEach((l) => l.texto.split(/(?<=\.)\s+/).filter((f) => f.length > 60).forEach((f) => assert.ok(!it.conselhoFinal.includes(f), `o conselho repete: ${f}`)));
   assert.ok(/ano pessoal/.test(it.conselhoFinal));
   assert.ok(!/com carinho/i.test(it.conselhoFinal), 'a assinatura é do relatório');
   assert.deepStrictEqual(it.avisos, []);
