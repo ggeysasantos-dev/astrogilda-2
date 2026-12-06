@@ -497,7 +497,6 @@
           estado.consulente = dados;
           guardar('astrogilda.consulente', dados);
           modal.classList.add('oculto');
-          $('btnIdentificacao').disabled = false;
           resolve(sel.value);
         }).catch(function (e) {
           var erros = (e.dados && e.dados.erros) || [{ mensagem: e.message }];
@@ -513,16 +512,12 @@
     $('painelLeitura').classList.remove('oculto');
     $('fala').classList.add('oculto');
     estado.painelAberto = true;
-    $('btnLeitura').classList.add('ativo');
-    $('btnMesa').classList.remove('ativo');
     ajustarPalco();
   }
   function voltarMesa() {
     $('painelLeitura').classList.add('oculto');
     ['modalCarta', 'modalPerfil'].forEach(function (id) { $(id).classList.add('oculto'); });
     estado.painelAberto = false;
-    $('btnLeitura').classList.remove('ativo');
-    $('btnMesa').classList.add('ativo');
     if (estado.interpretacao) {
       falar('Toque em uma carta para ampliá-la.', [{ rotulo: 'Ver minha leitura', acao: abrirPainel }]);
     }
@@ -682,7 +677,6 @@
     html += '<div class="acoes-painel">' +
       (ehPortal ? '<button type="button" class="btn-ouro" data-relatorio="a4" data-acao="ver">Ver meu relatório completo</button>' +
         '<button type="button" class="btn-linha" data-relatorio="a4" data-acao="baixar">Baixar relatório em PDF</button>' +
-        '<button type="button" class="btn-linha" data-relatorio="a4" data-acao="imprimir">Imprimir relatório</button>' +
         '<button type="button" class="btn-linha" data-relatorio="termico" data-acao="baixar">Recibo para impressora térmica</button>' : '') +
       '<button type="button" class="' + (ehPortal ? 'btn-linha' : 'btn-ouro') + '" id="btnBaixarImagem">Baixar imagem da mesa</button>' +
       '<button type="button" class="btn-linha" id="btnGuardarLink">Guardar o link desta consulta</button>' +
@@ -908,7 +902,28 @@
   }
 
   // ------------------------------------------------------------------ interpretação
-  function interpretar() {
+  /** Baixa o relatório em PDF sem precisar tocar em nada (uma vez por consulta). */
+  function baixarPdfAutomatico() {
+    if (estado.pdfBaixado || !estado.consulente || !estado.interpretacao || estado.interpretacao.formato !== 'portal-ano-novo') return Promise.resolve();
+    estado.pdfBaixado = true;
+    var aviso = function (t) { var a = $('avisoAcoes'); if (a) a.textContent = t; return a; };
+    aviso('Preparando o seu relatório em PDF… ele vai baixar sozinho em alguns segundos.');
+    return post('/api/tarot/tiragens/' + encodeURIComponent(estado.tiragem.id) + '/relatorio', {
+      nome: estado.consulente.nome, dataNascimento: estado.consulente.dataNascimento, formato: 'a4', link: true,
+    }).then(function (j) {
+      var url = j.url + '?baixar=1';
+      var a = document.createElement('a');
+      a.href = url; a.download = ''; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      var el = aviso('O seu relatório foi baixado. Se o download não começou, toque aqui: ');
+      if (el) { var l = document.createElement('a'); l.href = url; l.textContent = 'baixar o PDF'; el.appendChild(l); }
+    }).catch(function (e) {
+      estado.pdfBaixado = false;
+      aviso('Não consegui baixar o PDF agora (' + e.message + '). Toque em "Baixar relatório em PDF" para tentar de novo.');
+    });
+  }
+
+  function interpretar(opcoes) {
     document.getElementById('palco').classList.add('lendo');
     falar('A Astrogilda está lendo a sua mesa… <em>respire com calma.</em>', []);
     var corpo = { tiragemId: estado.tiragem.id };
@@ -918,11 +933,14 @@
       estado.identificacao = j.identificacao || null;
       document.getElementById('palco').classList.remove('lendo');
       renderizarLeitura();
-      carregarBanhos().then(function (b) { if (b) renderizarLeitura(); });
-      carregarCores().then(function (c) { if (c) renderizarLeitura(); else if (estado.consulente) prepararCores().catch(function () {}); });
-      carregarBanhos().then(function (b) { if (!b && estado.consulente) prepararBanhos().catch(function () {}); });
-      $('btnLeitura').disabled = false;
-      $('btnMesa').disabled = false;
+      // banho e cores vêm da própria leitura; quando estiverem prontos, o PDF baixa sozinho
+      var banhos = carregarBanhos().then(function (b) { return b || (estado.consulente ? prepararBanhos() : null); }).catch(function () { return null; });
+      var cores = carregarCores().then(function (c) { return c || (estado.consulente ? prepararCores() : null); }).catch(function () { return null; });
+      Promise.all([banhos, cores]).then(function () {
+        renderizarLeitura();
+        if (opcoes && opcoes.baixarPdf) return baixarPdfAutomatico();
+        return null;
+      });
       enviarImagem();
       abrirPainel();
     }).catch(function (e) {
@@ -976,11 +994,13 @@
       }).then(function () {
         return posicionarBaralho('lateral');
       }).then(function () {
-        return rodadaDeRevelacao();
+        // consulta on-line: escolheu o monte, as cartas se revelam na hora e a leitura começa sozinha
+        falar('As cartas estão se abrindo para você…', []);
+        var ordem = estado.tiragem.cartas.slice().sort(function (a, b) { return a.ordemRevelacao - b.ordemRevelacao; });
+        return revelarTodas(ordem);
       }).then(function () {
-        $('btnMesa').disabled = false;
-        return aguardar('Sua mesa está completa. <em>Toque em qualquer carta para ampliá-la.</em>', 'Ver minha leitura');
-      }).then(interpretar);
+        return interpretar({ baixarPdf: true });
+      });
     });
   }
 
@@ -992,14 +1012,11 @@
       $('baralho').classList.remove('oculto');
       posicionarBaralho('lateral', true);
       renderizarMesaCompleta();
-      $('btnMesa').disabled = false;
-      $('btnIdentificacao').disabled = false;
       if (j.interpretacao) {
         estado.interpretacao = j.interpretacao;
         renderizarLeitura();
         carregarBanhos().then(function (b) { if (b) renderizarLeitura(); });
         carregarCores().then(function (c) { if (c) renderizarLeitura(); });
-        $('btnLeitura').disabled = false;
       }
       falar(esc(mensagem || ('Esta é a mesa da sua consulta de ' + j.tiragem.dataConsulta + ', exatamente como foi sorteada.')),
         [{ rotulo: j.interpretacao ? 'Ver minha leitura' : 'Preparar a leitura', acao: j.interpretacao ? abrirPainel : interpretar }]);
@@ -1017,9 +1034,6 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') ['modalCarta', 'modalPerfil'].forEach(function (id) { $(id).classList.add('oculto'); });
     });
-    $('btnLeitura').addEventListener('click', abrirPainel);
-    $('btnMesa').addEventListener('click', voltarMesa);
-    $('btnIdentificacao').addEventListener('click', abrirPerfil);
     var t;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(ajustarPalco, 120); });
     estado.consulente = ler('astrogilda.consulente');
